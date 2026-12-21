@@ -73,14 +73,19 @@ h3{font-size:.95rem;margin:1.4rem 0 .4rem}
 <div class="wrap">
 <div id="login">
   <h1>我的备忘录</h1>
-  <p style="color:var(--mut)">输入口令进入你的空间，换设备用同一口令即可同步。</p>
-  <div class="row">
-    <input type="text" id="key" placeholder="口令（至少 6 位）" autocomplete="off">
-    <button class="pri" data-a="login">进入</button>
+  <p style="color:var(--mut)">登录后，数据跟着账号走，换设备也能同步。</p>
+  <label for="usr" class="rd">账号</label>
+  <input type="text" id="usr" placeholder="3 到 20 位，字母、数字、下划线或汉字" autocomplete="username" style="margin-bottom:.6rem">
+  <label for="pwd" class="rd">密码</label>
+  <input type="password" id="pwd" placeholder="至少 6 位" autocomplete="current-password" style="margin-bottom:.6rem;width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem">
+  <div id="legbox" hidden>
+    <label for="leg" class="rd">旧口令（可选）：填了会把原来的备忘和循环迁移到新账号</label>
+    <input type="text" id="leg" placeholder="以前用来进入的口令" autocomplete="off" style="margin-bottom:.6rem">
   </div>
+  <div class="acts" style="margin-top:.4rem"><button class="pri" id="lbtn" data-a="login">登录</button><button class="link" id="mbtn" data-a="regmode">没有账号？注册</button></div>
 </div>
 <div id="app" hidden>
-  <header><h1>我的备忘录</h1><span id="stat"></span><button class="link" data-a="logout">换口令</button></header>
+  <header><h1>我的备忘录</h1><span id="stat"></span><span class="rd" id="who"></span><button class="link" data-a="passwd">改密码</button><button class="link" data-a="logout">退出</button></header>
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div>
@@ -96,12 +101,19 @@ const TPL = {
   "项目": { goal: "按期交付一个小项目", metric: "达到可演示的状态", steps: "拆分任务并排优先级\n完成核心部分\n自测并修复问题" },
   "习惯": { goal: "把一个小习惯坚持下来", metric: "连续做 21 天", steps: "定下固定的触发时间\n把动作缩到 5 分钟内\n每天记录一次" }
 };
-let key = "", db = norm(), tab = "today", openId = null, flt = "act", timer, dirty = false;
+let tok = "", user = "", reg = false, db = norm(), tab = "today", openId = null, flt = "act", timer, dirty = false;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = ts => new Date(ts).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
-const api = () => "/api/notes?k=" + encodeURIComponent(key);
+const AH = () => ({ Authorization: "Bearer " + tok });
+async function post(path, o) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "请求失败");
+  return d;
+}
+function clearAuth() { try { localStorage.removeItem("memo_tok"); localStorage.removeItem("memo_user"); localStorage.removeItem("memo_key"); } catch {} }
 const lines = t => String(t || "").split("\n").map(s => s.trim()).filter(Boolean);
 const dd = d => Math.round((new Date(d + "T00:00:00") - new Date(new Date().toDateString())) / 864e5);
 const getC = id => db.cycles.find(x => x.id === Number(id));
@@ -119,7 +131,8 @@ async function flush(keep) {
   if (!dirty) return;
   dirty = false; clearTimeout(timer); setStat("保存中…");
   try {
-    const r = await fetch(api(), { method: "PUT", body: JSON.stringify(db), keepalive: !!keep });
+    const r = await fetch("/api/notes", { method: "PUT", headers: AH(), body: JSON.stringify(db), keepalive: !!keep });
+    if (r.status === 401) { clearAuth(); alert("登录已过期，请重新登录"); location.reload(); return; }
     setStat(r.ok ? "已保存" : "保存失败，请重试");
     if (!r.ok) dirty = true;
   } catch { setStat("保存失败，请检查网络"); dirty = true; }
@@ -127,18 +140,30 @@ async function flush(keep) {
 document.addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
 
 /* ---------- 登录与加载 ---------- */
-async function enter(k) {
-  key = k.trim();
-  if (key.length < 6) return alert("口令至少 6 位");
-  const r = await fetch(api());
-  if (!r.ok) return alert(await r.text());
+async function loadData() {
+  const r = await fetch("/api/notes", { headers: AH() });
+  if (r.status === 401) { clearAuth(); return false; }
+  if (!r.ok) throw new Error("加载失败");
   db = norm(await r.json());
-  try { localStorage.setItem("memo_key", key); } catch {}
+  $("#who").textContent = user;
   $("#login").hidden = true; $("#app").hidden = false; render();
+  return true;
 }
-let saved = "";
-try { saved = localStorage.getItem("memo_key") || ""; } catch {}
-if (saved) enter(saved);
+async function auth() {
+  const u = $("#usr").value.trim(), p = $("#pwd").value;
+  if (!u || !p) return alert("请填写账号和密码");
+  try {
+    const d = await post(reg ? "/api/register" : "/api/login", reg ? { u, p, legacy: $("#leg").value.trim() } : { u, p });
+    tok = d.token; user = d.u;
+    try { localStorage.setItem("memo_tok", tok); localStorage.setItem("memo_user", user); localStorage.removeItem("memo_key"); } catch {}
+    $("#pwd").value = "";
+    await loadData();
+  } catch (e) { alert(e.message); }
+}
+(async () => {
+  try { tok = localStorage.getItem("memo_tok") || ""; user = localStorage.getItem("memo_user") || ""; } catch {}
+  if (tok) { try { await loadData(); } catch { setTimeout(() => location.reload(), 3000); } }
+})();
 
 /* ---------- 渲染 ---------- */
 function render() {
@@ -302,8 +327,16 @@ function nextRound(c) {
 function act(a, id, i, v) {
   const c = getC(id);
   switch (a) {
-    case "login": return enter($("#key").value);
-    case "logout": flush(); try { localStorage.removeItem("memo_key"); } catch {} location.reload(); return;
+    case "login": return auth();
+    case "regmode": reg = !reg; $("#legbox").hidden = !reg; $("#lbtn").textContent = reg ? "注册并进入" : "登录"; $("#mbtn").textContent = reg ? "已有账号？登录" : "没有账号？注册"; return;
+    case "passwd": {
+      const old = prompt("当前密码："); if (!old) return;
+      const nw = prompt("新密码（至少 6 位）："); if (!nw) return;
+      fetch("/api/passwd", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, AH()), body: JSON.stringify({ old, nw }) })
+        .then(async r => alert(r.ok ? "密码已修改" : (await r.json().catch(() => ({}))).error || "修改失败"));
+      return;
+    }
+    case "logout": flush().finally(() => { fetch("/api/logout", { method: "POST", headers: AH() }).finally(() => { clearAuth(); location.reload(); }); }); return;
     case "tab": tab = v; return render();
     case "flt": flt = v; return render();
     case "nadd": { const t = $("#ntext").value.trim(); if (!t) return; db.notes.unshift({ id: Date.now(), t, done: false }); break; }
@@ -369,7 +402,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" || e.isComposing) return;
   const id = e.target.id || "";
-  if (id === "key") act("login");
+  if (id === "usr" || id === "pwd" || id === "leg") act("login");
   else if (id === "ntext") act("nadd");
   else if (id === "ctitle") act("cadd");
   else if (id.startsWith("log-")) act("ladd", id.slice(4));
