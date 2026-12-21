@@ -1,0 +1,14 @@
+{
+  "name": "memo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "69e25cab67504166a4d995f7ac88a6eb"
+    }
+  ]
+}
