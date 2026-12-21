@@ -3,58 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的备忘录</title>
+<title>我的备忘录 · JZFD</title>
 <style>
-  body{font-family:sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem}
-  input,button{font-size:1rem;padding:.5rem}
-  #text{width:70%} li{margin:.5rem 0;display:flex;gap:.5rem}
-  li span{flex:1} .done{text-decoration:line-through;color:#888}
+:root{--bg:#f6f7f4;--fg:#1d2327;--mut:#79818a;--line:#dfe2dc;--card:#fff;--c0:#2f6fed;--c1:#d98a00;--c2:#8a4fd1;--c3:#1f9d62}
+@media(prefers-color-scheme:dark){:root{--bg:#131619;--fg:#e8eaec;--mut:#8b939b;--line:#2a2f34;--card:#1b1f23;--c0:#6c9bff;--c1:#f0b13a;--c2:#b58af0;--c3:#4cc790}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:1rem 1rem 4rem}
+header{display:flex;align-items:baseline;gap:.75rem;margin:.5rem 0 1rem}
+header h1{font-size:1.4rem;margin:0;flex:1}
+#stat{color:var(--mut);font-size:.8rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.link{border:0;background:none;color:var(--mut);padding:.2rem .4rem;font-size:.85rem}
+input[type=text],input[type=date],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:none;color:var(--mut);padding:.5rem 1rem}
+.tabs button.on{color:var(--fg);box-shadow:inset 0 -2px var(--fg);font-weight:600}
+.row{display:flex;gap:.5rem;margin-bottom:1rem}
+.row input{flex:1}
+ul{list-style:none;margin:0;padding:0}
+.note{display:flex;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.note span{flex:1;word-break:break-word}
+.done{text-decoration:line-through;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:2rem 0}
+.cy{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.cy-h{padding:.8rem 1rem;cursor:pointer}
+.cy-t{display:flex;gap:.5rem;align-items:baseline}
+.cy-t b{flex:1;word-break:break-word}
+.rd{color:var(--mut);font-size:.8rem}
+.loop{display:flex;gap:4px;margin:.6rem 0 .2rem}
+.loop i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.loop i.p{background:var(--s)}
+.loop i.c{background:var(--s);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--s)}
+.sn{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)}
+.sn .c{color:var(--fg);font-weight:600}
+.cy-b{padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.cy-b label{display:block;margin:.9rem 0 .25rem;font-size:.85rem;color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:.6rem 0}
+.bar div{height:100%;border-radius:3px;background:var(--c1)}
+.acts{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.acts .sp{flex:1}
+.log{font-size:.9rem;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.log small{color:var(--mut);margin-right:.5rem}
+.hist{margin-top:1rem;font-size:.9rem;color:var(--mut)}
+.hist div{padding:.4rem 0;border-top:1px dashed var(--line)}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 .5rem;color:var(--mut)}
 </style>
 </head>
 <body>
-<h2>我的备忘录</h2>
+<div class="wrap">
 <div id="login">
-  <input id="key" placeholder="输入你的口令（至少6位）">
-  <button onclick="enter()">进入</button>
+  <h1>我的备忘录</h1>
+  <p style="color:var(--mut)">输入口令进入你的空间，换设备用同一口令即可同步。</p>
+  <div class="row">
+    <input type="text" id="key" placeholder="口令（至少 6 位）" autocomplete="off">
+    <button class="pri" data-a="login">进入</button>
+  </div>
 </div>
 <div id="app" hidden>
-  <input id="text" placeholder="写点什么…">
-  <button onclick="add()">添加</button>
-  <ul id="list"></ul>
+  <header><h1>我的备忘录</h1><span id="stat"></span><button class="link" data-a="logout">换口令</button></header>
+  <div class="tabs">
+    <button data-a="tab" data-v="notes" id="t-notes">备忘</button>
+    <button data-a="tab" data-v="jzfd" id="t-jzfd">JZFD 循环</button>
+  </div>
+  <div id="view"></div>
+</div>
 </div>
 <script>
-let key = localStorage.getItem("memo_key") || "", notes = [];
-if (key) enter(key);
+const ST = ["计划", "执行", "复盘", "迭代"];
+const COL = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)"];
+let key = "", db = { v: 2, notes: [], cycles: [] }, tab = "notes", openId = null;
+let timer, dirty = false;
 
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = ts => new Date(ts).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+const api = () => "/api/notes?k=" + encodeURIComponent(key);
+const lines = t => String(t || "").split("\n").map(s => s.trim()).filter(Boolean);
+
+/* ---------- 保存（停止操作 1 秒后合并成一次写入） ---------- */
+function setStat(t) { $("#stat").textContent = t; }
+function touch() { dirty = true; setStat("待保存…"); clearTimeout(timer); timer = setTimeout(() => flush(), 1000); }
+async function flush(keep) {
+  if (!dirty) return;
+  dirty = false; clearTimeout(timer); setStat("保存中…");
+  try {
+    const r = await fetch(api(), { method: "PUT", body: JSON.stringify(db), keepalive: !!keep });
+    setStat(r.ok ? "已保存" : "保存失败，请重试");
+    if (!r.ok) dirty = true;
+  } catch { setStat("保存失败，请检查网络"); dirty = true; }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
+
+/* ---------- 登录与加载 ---------- */
 async function enter(k) {
-  key = k || document.getElementById("key").value.trim();
-  const r = await fetch("/api/notes?k=" + encodeURIComponent(key));
+  key = k.trim();
+  if (key.length < 6) return alert("口令至少 6 位");
+  const r = await fetch(api());
   if (!r.ok) return alert(await r.text());
-  notes = await r.json();
-  localStorage.setItem("memo_key", key);
-  login.hidden = true; app.hidden = false; render();
+  const d = await r.json();
+  db = Array.isArray(d) ? { v: 2, notes: d, cycles: [] } : Object.assign({ v: 2, notes: [], cycles: [] }, d);
+  try { localStorage.setItem("memo_key", key); } catch {}
+  $("#login").hidden = true; $("#app").hidden = false; render();
 }
-async function save() {
-  await fetch("/api/notes?k=" + encodeURIComponent(key), {
-    method: "PUT", body: JSON.stringify(notes)
-  });
-  render();
-}
-function add() {
-  const t = text.value.trim(); if (!t) return;
-  notes.unshift({ id: Date.now(), t, done: false });
-  text.value = ""; save();
-}
-function toggle(id){ const n = notes.find(n=>n.id===id); n.done = !n.done; save(); }
-function edit(id){ const n = notes.find(n=>n.id===id); const t = prompt("修改：", n.t); if (t) { n.t = t; save(); } }
-function del(id){ notes = notes.filter(n=>n.id!==id); save(); }
+let saved = "";
+try { saved = localStorage.getItem("memo_key") || ""; } catch {}
+if (saved) enter(saved);
+
+/* ---------- 渲染 ---------- */
 function render() {
-  list.innerHTML = notes.map(n => `
-    <li><input type="checkbox" ${n.done?"checked":""} onchange="toggle(${n.id})">
-    <span class="${n.done?"done":""}">${n.t.replace(/[<>&]/g, c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</span>
-    <button onclick="edit(${n.id})">改</button>
-    <button onclick="del(${n.id})">删</button></li>`).join("");
+  $("#t-notes").classList.toggle("on", tab === "notes");
+  $("#t-jzfd").classList.toggle("on", tab === "jzfd");
+  $("#view").innerHTML = tab === "notes" ? notesHTML() : jzfdHTML();
 }
+function notesHTML() {
+  const list = db.notes.map(n => `<li class="note">
+    <input type="checkbox" data-a="ntoggle" data-id="${n.id}" ${n.done ? "checked" : ""}>
+    <span class="${n.done ? "done" : ""}">${esc(n.t)}</span>
+    <button class="link" data-a="nedit" data-id="${n.id}">改</button>
+    <button class="link" data-a="ndel" data-id="${n.id}">删</button></li>`).join("");
+  return `<div class="row"><input type="text" id="ntext" placeholder="写点什么"><button class="pri" data-a="nadd">添加</button></div>
+    ${list ? `<ul>${list}</ul>` : `<div class="empty">还没有备忘，写下第一条吧。</div>`}`;
+}
+function jzfdHTML() {
+  const list = db.cycles.map(cycleHTML).join("");
+  return `<p style="color:var(--mut);font-size:.9rem;margin-top:0">把一件事按 计划、执行、复盘、迭代 走一圈，再带着收获开启下一轮。</p>
+    <div class="row"><input type="text" id="ctitle" placeholder="这一圈要推进什么事？"><button class="pri" data-a="cadd">新建循环</button></div>
+    ${list || `<div class="empty">还没有循环。给想推进的事起个名字，开始第一轮计划。</div>`}`;
+}
+function cycleHTML(c) {
+  const open = c.id === openId, fin = c.archived;
+  const nd = c.steps.filter(s => s.done).length, nt = c.steps.length;
+  const s = COL[c.stage];
+  const loop = `<div class="loop" style="--s:${s}">${ST.map((_, i) => `<i class="${i < c.stage || fin ? "p" : i === c.stage ? "c" : ""}"></i>`).join("")}</div>
+    <div class="sn">${ST.map((n, i) => `<span class="${i === c.stage && !fin ? "c" : ""}">${n}</span>`).join("")}</div>`;
+  return `<div class="cy"><div class="cy-h" data-a="copen" data-id="${c.id}">
+    <div class="cy-t"><b>${esc(c.title)}</b>${fin ? `<span class="tag">已完成</span>` : `<span class="rd">第 ${c.round} 轮</span>`}</div>${loop}</div>
+    ${open ? `<div class="cy-b">${fin ? finHTML(c) : stageHTML(c, nd, nt)}${histHTML(c)}</div>` : ""}</div>`;
+}
+function stageHTML(c, nd, nt) {
+  const id = c.id;
+  if (c.stage === 0) return `
+    <label>目标</label><textarea rows="2" data-f="plan.goal" data-id="${id}">${esc(c.plan.goal)}</textarea>
+    <label>成功标准（怎样算做到了）</label><textarea rows="2" data-f="plan.metric" data-id="${id}">${esc(c.plan.metric)}</textarea>
+    <label>截止日期</label><input type="date" data-f="plan.due" data-id="${id}" value="${esc(c.plan.due)}">
+    <label>行动步骤（每行一条）</label><textarea rows="4" data-f="plan.stepsText" data-id="${id}">${esc(c.plan.stepsText)}</textarea>
+    <div class="acts"><button class="link" data-a="cdel" data-id="${id}">删除</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">开始执行</button></div>`;
+  if (c.stage === 1) {
+    const steps = c.steps.map((x, i) => `<li class="note"><input type="checkbox" data-a="sdone" data-id="${id}" data-i="${i}" ${x.done ? "checked" : ""}><span class="${x.done ? "done" : ""}">${esc(x.t)}</span></li>`).join("");
+    const logs = c.logs.slice().reverse().map(l => `<div class="log"><small>${fmt(l.ts)}</small>${esc(l.t)}</div>`).join("");
+    return `${c.plan.goal ? `<label>目标</label><div>${esc(c.plan.goal)}</div>` : ""}
+      <label>步骤进度 ${nd}/${nt}</label><div class="bar"><div style="width:${nt ? nd / nt * 100 : 0}%"></div></div>
+      <ul>${steps || `<div class="empty">没有步骤，可以回计划补充。</div>`}</ul>
+      <label>记录进展</label><div class="row"><input type="text" id="log-${id}" placeholder="今天做了什么、遇到什么"><button data-a="ladd" data-id="${id}">记录</button></div>${logs}
+      <div class="acts"><button data-a="back" data-id="${id}">回到计划</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">进入复盘</button></div>`;
+  }
+  if (c.stage === 2) return `
+    <label>步骤完成 ${nd}/${nt}${c.plan.metric ? "，成功标准：" + esc(c.plan.metric) : ""}</label>
+    <label>做得好的</label><textarea rows="3" data-f="review.good" data-id="${id}">${esc(c.review.good)}</textarea>
+    <label>问题与原因</label><textarea rows="3" data-f="review.bad" data-id="${id}">${esc(c.review.bad)}</textarea>
+    <label>收获与教训</label><textarea rows="3" data-f="review.lesson" data-id="${id}">${esc(c.review.lesson)}</textarea>
+    <label>完成度自评</label><select data-f="review.score" data-id="${id}">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${String(c.review.score) === String(n) ? "selected" : ""}>${n} 分</option>`).join("")}</select>
+    <div class="acts"><button data-a="back" data-id="${id}">回到执行</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">进入迭代</button></div>`;
+  return `
+    <label>复盘小结：${esc(c.review.lesson || "（未填写）")}</label>
+    <label>下一轮的改进行动（每行一条，会成为下一轮的计划步骤）</label><textarea rows="4" data-f="next" data-id="${id}">${esc(c.next)}</textarea>
+    <div class="acts"><button data-a="back" data-id="${id}">回到复盘</button><span class="sp"></span><button data-a="finish" data-id="${id}">结束这件事</button><button class="pri" data-a="next" data-id="${id}">开启第 ${c.round + 1} 轮</button></div>`;
+}
+function finHTML(c) {
+  return `<label>最终目标</label><div>${esc(c.plan.goal || "未填写")}</div><div class="acts"><button class="link" data-a="cdel" data-id="${c.id}">删除</button><span class="sp"></span><button data-a="reopen" data-id="${c.id}">重新打开</button></div>`;
+}
+function histHTML(c) {
+  if (!c.history.length) return "";
+  return `<div class="hist"><b>往期轮次</b>${c.history.slice().reverse().map(h => `<div>第 ${h.round} 轮，${fmt(h.ts)}，完成 ${h.done}/${h.total}，自评 ${h.score} 分${h.lesson ? "<br>教训：" + esc(h.lesson) : ""}</div>`).join("")}</div>`;
+}
+
+/* ---------- 操作 ---------- */
+const getC = id => db.cycles.find(x => x.id === Number(id));
+const newCycle = t => ({ id: Date.now(), title: t, round: 1, stage: 0, archived: false,
+  plan: { goal: "", metric: "", due: "", stepsText: "" }, steps: [], logs: [],
+  review: { good: "", bad: "", lesson: "", score: "3" }, next: "", history: [] });
+
+function go(c) {
+  if (c.stage === 0) {
+    const ls = lines(c.plan.stepsText);
+    if (!c.plan.goal.trim() && !ls.length) return alert("先写下目标或至少一个步骤");
+    const old = new Map(c.steps.map(s => [s.t, s.done]));
+    c.steps = ls.map(t => ({ t, done: old.get(t) || false }));
+  }
+  c.stage++;
+}
+function nextRound(c) {
+  c.history.push({ round: c.round, ts: Date.now(), done: c.steps.filter(s => s.done).length, total: c.steps.length,
+    score: c.review.score, lesson: c.review.lesson, goal: c.plan.goal });
+  c.round++; c.stage = 0; c.plan.stepsText = c.next; c.steps = []; c.logs = [];
+  c.review = { good: "", bad: "", lesson: "", score: "3" }; c.next = "";
+}
+
+function act(a, id, i, v) {
+  const c = getC(id);
+  switch (a) {
+    case "login": return enter($("#key").value);
+    case "logout": flush(); try { localStorage.removeItem("memo_key"); } catch {} location.reload(); return;
+    case "tab": tab = v; return render();
+    case "nadd": { const t = $("#ntext").value.trim(); if (!t) return; db.notes.unshift({ id: Date.now(), t, done: false }); break; }
+    case "ntoggle": { const n = db.notes.find(x => x.id === Number(id)); n.done = !n.done; break; }
+    case "nedit": { const n = db.notes.find(x => x.id === Number(id)); const t = prompt("修改：", n.t); if (!t) return; n.t = t.trim(); break; }
+    case "ndel": db.notes = db.notes.filter(x => x.id !== Number(id)); break;
+    case "cadd": { const t = $("#ctitle").value.trim(); if (!t) return; const c2 = newCycle(t); db.cycles.unshift(c2); openId = c2.id; break; }
+    case "copen": openId = openId === Number(id) ? null : Number(id); return render();
+    case "cdel": if (!confirm("确定删除这件事及其全部记录？")) return; db.cycles = db.cycles.filter(x => x.id !== Number(id)); openId = null; break;
+    case "go": go(c); break;
+    case "back": c.stage--; break;
+    case "sdone": c.steps[Number(i)].done = !c.steps[Number(i)].done; break;
+    case "ladd": { const el = $("#log-" + id); const t = el.value.trim(); if (!t) return; c.logs.push({ ts: Date.now(), t }); break; }
+    case "next": nextRound(c); break;
+    case "finish": c.archived = true; break;
+    case "reopen": c.archived = false; break;
+  }
+  touch(); render();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!b || b.tagName === "INPUT" && b.type !== "checkbox") return;
+  if (b.type === "checkbox") { e.stopPropagation(); }
+  act(b.dataset.a, b.dataset.id, b.dataset.i, b.dataset.v);
+});
+document.addEventListener("input", e => {
+  const f = e.target.dataset && e.target.dataset.f;
+  if (!f) return;
+  const c = getC(e.target.dataset.id); if (!c) return;
+  const p = f.split("."); let o = c;
+  while (p.length > 1) o = o[p.shift()];
+  o[p[0]] = e.target.value;
+  touch();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.isComposing) return;
+  const id = e.target.id || "";
+  if (id === "key") act("login");
+  else if (id === "ntext") act("nadd");
+  else if (id === "ctitle") act("cadd");
+  else if (id.startsWith("log-")) act("ladd", id.slice(4));
+});
 </script>
 </body>
 </html>
