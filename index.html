@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的备忘录</title>
+<style>
+  body{font-family:sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem}
+  input,button{font-size:1rem;padding:.5rem}
+  #text{width:70%} li{margin:.5rem 0;display:flex;gap:.5rem}
+  li span{flex:1} .done{text-decoration:line-through;color:#888}
+</style>
+</head>
+<body>
+<h2>我的备忘录</h2>
+<div id="login">
+  <input id="key" placeholder="输入你的口令（至少6位）">
+  <button onclick="enter()">进入</button>
+</div>
+<div id="app" hidden>
+  <input id="text" placeholder="写点什么…">
+  <button onclick="add()">添加</button>
+  <ul id="list"></ul>
+</div>
+<script>
+let key = localStorage.getItem("memo_key") || "", notes = [];
+if (key) enter(key);
+
+async function enter(k) {
+  key = k || document.getElementById("key").value.trim();
+  const r = await fetch("/api/notes?k=" + encodeURIComponent(key));
+  if (!r.ok) return alert(await r.text());
+  notes = await r.json();
+  localStorage.setItem("memo_key", key);
+  login.hidden = true; app.hidden = false; render();
+}
+async function save() {
+  await fetch("/api/notes?k=" + encodeURIComponent(key), {
+    method: "PUT", body: JSON.stringify(notes)
+  });
+  render();
+}
+function add() {
+  const t = text.value.trim(); if (!t) return;
+  notes.unshift({ id: Date.now(), t, done: false });
+  text.value = ""; save();
+}
+function toggle(id){ const n = notes.find(n=>n.id===id); n.done = !n.done; save(); }
+function edit(id){ const n = notes.find(n=>n.id===id); const t = prompt("修改：", n.t); if (t) { n.t = t; save(); } }
+function del(id){ notes = notes.filter(n=>n.id!==id); save(); }
+function render() {
+  list.innerHTML = notes.map(n => `
+    <li><input type="checkbox" ${n.done?"checked":""} onchange="toggle(${n.id})">
+    <span class="${n.done?"done":""}">${n.t.replace(/[<>&]/g, c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</span>
+    <button onclick="edit(${n.id})">改</button>
+    <button onclick="del(${n.id})">删</button></li>`).join("");
+}
+</script>
+</body>
+</html>
