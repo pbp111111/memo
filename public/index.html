@@ -113,7 +113,7 @@ dialog input{margin:.25rem 0 .5rem}
   <input type="email" id="nm" placeholder="新邮箱" autocomplete="email">
   <div class="cd"><input type="text" id="nc" inputmode="numeric" maxlength="6" placeholder="验证码" autocomplete="one-time-code"><button id="nbtn" data-a="sendbind">发送验证码</button></div>
   <input type="password" id="mp" placeholder="当前密码（确认是你本人）" autocomplete="current-password" style="margin-top:.5rem">
-  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dobind">绑定 / 更换邮箱</button><span class="sp"></span><button data-a="closedlg">关闭</button></div>
+  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dobind">绑定 / 更换邮箱</button><button data-a="dounbind">解绑邮箱</button><span class="sp"></span><button data-a="closedlg">关闭</button></div>
 </dialog>
 <script>
 const ST = ["计划", "执行", "复盘", "迭代"];
@@ -251,6 +251,17 @@ async function sendBind() {
   if (!email) return alert("请填写新邮箱");
   try { await authed("/api/email/code", { email }); cooldown($("#nbtn"), 60); alert("验证码已发送到新邮箱，请查收。"); }
   catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function doUnbind() {
+  if (!me || !me.email) return alert("当前没有绑定邮箱");
+  const p = $("#mp").value;
+  if (!p) return alert("请在下方“当前密码”框里填写密码后再解绑");
+  if (!confirm("解绑后，忘记密码时将无法通过邮箱找回账号。确定解绑？")) return;
+  try {
+    await authed("/api/email/unbind", { p });
+    $("#mp").value = "";
+    await loadMe(); alert("邮箱已解绑");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
 }
 async function doBind() {
   const email = $("#nm").value.trim(), code = $("#nc").value.trim(), p = $("#mp").value;
@@ -436,6 +447,7 @@ function act(a, id, i, v) {
     case "dopw": return void doPw();
     case "sendbind": return void sendBind();
     case "dobind": return void doBind();
+    case "dounbind": return void doUnbind();
     case "closedlg": return $("#dlg").close();
     case "logout": flush().finally(() => { fetch("/api/logout", { method: "POST", headers: AH() }).finally(() => { clearAuth(); location.reload(); }); }); return;
     case "tab": tab = v; return render();
