@@ -19,7 +19,7 @@ button:hover{border-color:var(--mut)}
 button.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 button.link{border:0;background:none;color:var(--mut);padding:.2rem .4rem;font-size:.85rem}
 button.on{border-color:var(--fg);font-weight:600}
-input[type=text],input[type=date],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem}
+input[type=text],input[type=date],input[type=password],input[type=email],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem}
 textarea{resize:vertical}
 :focus-visible{outline:2px solid var(--c0);outline-offset:2px}
 .tabs{display:flex;gap:.1rem;border-bottom:1px solid var(--line);margin-bottom:1rem;overflow-x:auto}
@@ -66,6 +66,13 @@ h3{font-size:.95rem;margin:1.4rem 0 .4rem}
 .trend i{flex:1;background:var(--c2);border-radius:3px 3px 0 0;min-height:4px}
 .les{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .les small{display:block;color:var(--mut)}
+.fld{margin-bottom:.6rem}
+.fld label{display:block;font-size:.8rem;color:var(--mut)}
+.cd{display:flex;gap:.5rem}.cd input{flex:1}.cd button{white-space:nowrap}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;width:min(92vw,420px);padding:1rem 1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3:first-child{margin-top:0}
+dialog input{margin:.25rem 0 .5rem}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}
 </style>
 </head>
@@ -73,23 +80,41 @@ h3{font-size:.95rem;margin:1.4rem 0 .4rem}
 <div class="wrap">
 <div id="login">
   <h1>我的备忘录</h1>
-  <p style="color:var(--mut)">登录后，数据跟着账号走，换设备也能同步。</p>
-  <label for="usr" class="rd">账号</label>
-  <input type="text" id="usr" placeholder="3 到 20 位，字母、数字、下划线或汉字" autocomplete="username" style="margin-bottom:.6rem">
-  <label for="pwd" class="rd">密码</label>
-  <input type="password" id="pwd" placeholder="至少 6 位" autocomplete="current-password" style="margin-bottom:.6rem;width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem">
-  <div id="legbox" hidden>
-    <label for="leg" class="rd">旧口令（可选）：填了会把原来的备忘和循环迁移到新账号</label>
-    <input type="text" id="leg" placeholder="以前用来进入的口令" autocomplete="off" style="margin-bottom:.6rem">
+  <p style="color:var(--mut)" id="lhint">登录后，数据跟着账号走，换设备也能同步。</p>
+  <div class="fld" id="f-usr"><label for="usr">账号</label>
+    <input type="text" id="usr" placeholder="3 到 20 位，字母、数字、下划线或汉字" autocomplete="username"></div>
+  <div class="fld" id="f-mail" hidden><label for="mail">邮箱（用于验证身份和找回密码）</label>
+    <input type="email" id="mail" placeholder="name@example.com" autocomplete="email"></div>
+  <div class="fld" id="f-code" hidden><label for="code">邮箱验证码</label>
+    <div class="cd"><input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="6 位数字" autocomplete="one-time-code"><button id="cbtn" data-a="sendcode">发送验证码</button></div></div>
+  <div class="fld" id="f-pwd"><label for="pwd" id="plbl">密码</label>
+    <input type="password" id="pwd" placeholder="至少 6 位" autocomplete="current-password"></div>
+  <div id="legbox" hidden class="fld">
+    <label for="leg">旧口令（可选）：填了会把原来的备忘和循环迁移到新账号</label>
+    <input type="text" id="leg" placeholder="以前用来进入的口令" autocomplete="off">
   </div>
-  <div class="acts" style="margin-top:.4rem"><button class="pri" id="lbtn" data-a="login">登录</button><button class="link" id="mbtn" data-a="regmode">没有账号？注册</button></div>
+  <div class="acts" style="margin-top:.4rem"><button class="pri" id="lbtn" data-a="login">登录</button><button class="link" id="mbtn" data-a="regmode">没有账号？注册</button><button class="link" id="fbtn" data-a="resetmode">忘记密码？</button></div>
 </div>
 <div id="app" hidden>
-  <header><h1>我的备忘录</h1><span id="stat"></span><span class="rd" id="who"></span><button class="link" data-a="passwd">改密码</button><button class="link" data-a="logout">退出</button></header>
+  <header><h1>我的备忘录</h1><span id="stat"></span><span class="rd" id="who"></span><button class="link" data-a="passwd">账号安全</button><button class="link" data-a="logout">退出</button></header>
+  <div class="msg" id="nomail" hidden>还没有绑定邮箱，忘记密码时将无法找回账号。 <button class="link" data-a="passwd">去绑定</button></div>
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div>
 </div>
+<dialog id="dlg">
+  <h3>修改密码</h3>
+  <input type="password" id="op" placeholder="当前密码" autocomplete="current-password">
+  <input type="password" id="np" placeholder="新密码（至少 6 位）" autocomplete="new-password">
+  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dopw">修改密码</button></div>
+  <p class="rd">修改后，其他设备上的登录会全部失效。</p>
+  <h3>登录邮箱</h3>
+  <div class="rd" id="mcur"></div>
+  <input type="email" id="nm" placeholder="新邮箱" autocomplete="email">
+  <div class="cd"><input type="text" id="nc" inputmode="numeric" maxlength="6" placeholder="验证码" autocomplete="one-time-code"><button id="nbtn" data-a="sendbind">发送验证码</button></div>
+  <input type="password" id="mp" placeholder="当前密码（确认是你本人）" autocomplete="current-password" style="margin-top:.5rem">
+  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dobind">绑定 / 更换邮箱</button><span class="sp"></span><button data-a="closedlg">关闭</button></div>
+</dialog>
 <script>
 const ST = ["计划", "执行", "复盘", "迭代"];
 const COL = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)"];
@@ -101,7 +126,7 @@ const TPL = {
   "项目": { goal: "按期交付一个小项目", metric: "达到可演示的状态", steps: "拆分任务并排优先级\n完成核心部分\n自测并修复问题" },
   "习惯": { goal: "把一个小习惯坚持下来", metric: "连续做 21 天", steps: "定下固定的触发时间\n把动作缩到 5 分钟内\n每天记录一次" }
 };
-let tok = "", user = "", reg = false, db = norm(), tab = "today", openId = null, flt = "act", timer, dirty = false;
+let tok = "", user = "", mode = "login", me = null, db = norm(), tab = "today", openId = null, flt = "act", timer, dirty = false;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -147,18 +172,94 @@ async function loadData() {
   db = norm(await r.json());
   $("#who").textContent = user;
   $("#login").hidden = true; $("#app").hidden = false; render();
+  loadMe().catch(() => {});
   return true;
 }
+async function authed(path, o) {
+  const r = await fetch(path, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, AH()), body: JSON.stringify(o) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401) { clearAuth(); alert("登录已过期，请重新登录"); location.reload(); throw new Error("expired"); }
+  if (!r.ok) throw new Error(d.error || "请求失败");
+  return d;
+}
+function saveTok(t) { tok = t; try { localStorage.setItem("memo_tok", t); } catch {} }
+async function loadMe() {
+  const r = await fetch("/api/me", { headers: AH() });
+  if (!r.ok) return;
+  me = await r.json();
+  $("#nomail").hidden = !!me.email;
+  $("#mcur").textContent = me.email ? "当前绑定：" + me.email : "尚未绑定邮箱";
+}
+function cooldown(btn, sec) {
+  btn.disabled = true; const t0 = btn.dataset.t || btn.textContent; btn.dataset.t = t0;
+  const iv = setInterval(() => { if (--sec <= 0) { clearInterval(iv); btn.disabled = false; btn.textContent = t0; } else btn.textContent = sec + " 秒后重发"; }, 1000);
+  btn.textContent = sec + " 秒后重发";
+}
+function setMode(m) {
+  mode = m;
+  const reg = m === "reg", rst = m === "reset";
+  $("#f-usr").hidden = rst; $("#f-mail").hidden = m === "login"; $("#f-code").hidden = m === "login"; $("#legbox").hidden = !reg;
+  $("#plbl").textContent = rst ? "新密码" : "密码";
+  $("#pwd").autocomplete = m === "login" ? "current-password" : "new-password";
+  $("#lbtn").textContent = reg ? "注册并进入" : rst ? "重置密码" : "登录";
+  $("#mbtn").textContent = m === "login" ? "没有账号？注册" : "已有账号？登录";
+  $("#fbtn").hidden = m !== "login";
+  $("#lhint").textContent = rst ? "输入注册邮箱，收到验证码后设置新密码。" : reg ? "注册需要验证邮箱，之后可以用它找回密码。" : "登录后，数据跟着账号走，换设备也能同步。";
+}
 async function auth() {
-  const u = $("#usr").value.trim(), p = $("#pwd").value;
-  if (!u || !p) return alert("请填写账号和密码");
+  const u = $("#usr").value.trim(), p = $("#pwd").value, email = $("#mail").value.trim(), code = $("#code").value.trim();
   try {
-    const d = await post(reg ? "/api/register" : "/api/login", reg ? { u, p, legacy: $("#leg").value.trim() } : { u, p });
+    if (mode === "reset") {
+      if (!email || !code || !p) return alert("请填写邮箱、验证码和新密码");
+      if (p.length < 6) return alert("新密码至少 6 位");
+      await post("/api/reset", { email, code, nw: p });
+      alert("密码已重置，请用新密码登录");
+      $("#pwd").value = ""; $("#code").value = ""; setMode("login"); return;
+    }
+    if (!u || !p) return alert("请填写账号和密码");
+    if (mode === "reg" && (!email || !code)) return alert("请填写邮箱，并输入收到的验证码");
+    const d = await post(mode === "reg" ? "/api/register" : "/api/login", mode === "reg" ? { u, p, email, code, legacy: $("#leg").value.trim() } : { u, p });
     tok = d.token; user = d.u;
     try { localStorage.setItem("memo_tok", tok); localStorage.setItem("memo_user", user); localStorage.removeItem("memo_key"); } catch {}
-    $("#pwd").value = "";
+    $("#pwd").value = ""; $("#code").value = "";
     await loadData();
   } catch (e) { alert(e.message); }
+}
+async function sendCode() {
+  const email = $("#mail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return alert("请先填写正确的邮箱");
+  const btn = $("#cbtn");
+  try {
+    await post("/api/code", { email, purpose: mode === "reset" ? "reset" : "register" });
+    cooldown(btn, 60);
+    alert(mode === "reset" ? "如果该邮箱已注册，验证码已发送，请查收（注意垃圾邮件箱）。" : "验证码已发送，请查收邮件（注意垃圾邮件箱）。");
+  } catch (e) { alert(e.message); }
+}
+async function doPw() {
+  const old = $("#op").value, nw = $("#np").value;
+  if (!old || !nw) return alert("请填写当前密码和新密码");
+  if (nw.length < 6) return alert("新密码至少 6 位");
+  try {
+    await flush();
+    const d = await authed("/api/passwd", { old, nw });
+    saveTok(d.token); $("#op").value = ""; $("#np").value = "";
+    alert("密码已修改，其他设备已退出登录");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function sendBind() {
+  const email = $("#nm").value.trim();
+  if (!email) return alert("请填写新邮箱");
+  try { await authed("/api/email/code", { email }); cooldown($("#nbtn"), 60); alert("验证码已发送到新邮箱，请查收。"); }
+  catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function doBind() {
+  const email = $("#nm").value.trim(), code = $("#nc").value.trim(), p = $("#mp").value;
+  if (!email || !code || !p) return alert("请填写新邮箱、验证码和当前密码");
+  try {
+    await authed("/api/email/bind", { email, code, p });
+    $("#nm").value = ""; $("#nc").value = ""; $("#mp").value = "";
+    await loadMe(); alert("邮箱已绑定");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
 }
 (async () => {
   try { tok = localStorage.getItem("memo_tok") || ""; user = localStorage.getItem("memo_user") || ""; } catch {}
@@ -328,14 +429,14 @@ function act(a, id, i, v) {
   const c = getC(id);
   switch (a) {
     case "login": return auth();
-    case "regmode": reg = !reg; $("#legbox").hidden = !reg; $("#lbtn").textContent = reg ? "注册并进入" : "登录"; $("#mbtn").textContent = reg ? "已有账号？登录" : "没有账号？注册"; return;
-    case "passwd": {
-      const old = prompt("当前密码："); if (!old) return;
-      const nw = prompt("新密码（至少 6 位）："); if (!nw) return;
-      fetch("/api/passwd", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, AH()), body: JSON.stringify({ old, nw }) })
-        .then(async r => alert(r.ok ? "密码已修改" : (await r.json().catch(() => ({}))).error || "修改失败"));
-      return;
-    }
+    case "regmode": return setMode(mode === "login" ? "reg" : "login");
+    case "resetmode": return setMode("reset");
+    case "sendcode": return void sendCode();
+    case "passwd": loadMe().catch(() => {}); return $("#dlg").showModal();
+    case "dopw": return void doPw();
+    case "sendbind": return void sendBind();
+    case "dobind": return void doBind();
+    case "closedlg": return $("#dlg").close();
     case "logout": flush().finally(() => { fetch("/api/logout", { method: "POST", headers: AH() }).finally(() => { clearAuth(); location.reload(); }); }); return;
     case "tab": tab = v; return render();
     case "flt": flt = v; return render();
@@ -402,7 +503,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" || e.isComposing) return;
   const id = e.target.id || "";
-  if (id === "usr" || id === "pwd" || id === "leg") act("login");
+  if (id === "usr" || id === "pwd" || id === "leg" || id === "mail" || id === "code") act("login");
   else if (id === "ntext") act("nadd");
   else if (id === "ctitle") act("cadd");
   else if (id.startsWith("log-")) act("ladd", id.slice(4));
