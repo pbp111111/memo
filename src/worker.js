@@ -55,7 +55,7 @@ async function guardedCheck(env, name, rec, p) {
   return "ok";
 }
 
-/* ---------- 带版本号的文档（备忘录、学生资料） ---------- */
+/* ---------- 带版本号的文档（备忘录） ---------- */
 let ready;
 const table = env => ready || (ready = env.DB.prepare("CREATE TABLE IF NOT EXISTS docs (k TEXT PRIMARY KEY, v INTEGER NOT NULL, body TEXT NOT NULL)").run().catch(e => { ready = null; throw e; }));
 async function readDoc(env, k) {
@@ -91,71 +91,6 @@ async function saveDoc(req, env, k, isValid) {
   return v === null ? err("数据已在别处更新", 409) : J({ ok: true, v });
 }
 
-/* ---------- 共享学生名单 ---------- */
-const SHARED = "crm:shared";
-async function readStudents(env, user, admin) {
-  let d = await readDoc(env, SHARED);
-  if (!d.body && admin) { // 首次使用：把管理员的名单转为共享，原名单保留不动
-    const own = JSON.parse((await readDoc(env, "crm:" + user)).body || "[]");
-    await writeDoc(env, SHARED, JSON.stringify(own.map(x => ({ ...x, owner: user }))), 0);
-    d = await readDoc(env, SHARED);
-  }
-  return d;
-}
-// 老师只能改自己的学生：服务器把他交来的名单合并进共享名单
-async function saveStudents(req, env, user, admin) {
-  const t = await req.text(), h = req.headers.get("X-Base-Version");
-  let d; try { d = JSON.parse(t); } catch {}
-  if (!Array.isArray(d) || !d.every(x => x && Number.isFinite(x.id))) return err("参数错误");
-  const cur = await readDoc(env, SHARED);
-  if (!/^\d+$/.test(h || "") || !cur.body || Number(h) !== cur.v) return err("数据已在别处更新", 409);
-  const old = JSON.parse(cur.body), byId = new Map(old.map(x => [x.id, x])), ids = new Set(d.map(x => x.id));
-  if (ids.size !== d.length) return err("参数错误");
-  let list;
-  if (admin) list = d.map(x => ({ ...x, owner: typeof x.owner === "string" ? x.owner : byId.get(x.id)?.owner || "" }));
-  else {
-    if (old.some(x => x.owner === user && !ids.has(x.id))) return err("只有管理员可以删除学生", 403);
-    if (d.some(x => byId.has(x.id) && byId.get(x.id).owner !== user)) return err("不能修改别人的学生", 403);
-    list = old.filter(x => x.owner !== user).concat(d.map(x => ({ ...x, owner: user })));
-  }
-  // 跟进人：已有记录以服务器原值为准；老师新增的记录一律记为本人
-  const key = l => l.ts + "|" + l.t;
-  for (const x of list) {
-    const had = new Map((byId.get(x.id)?.logs || []).map(l => [key(l), l.by]));
-    for (const l of x.logs || []) {
-      if (had.has(key(l))) l.by = had.get(key(l));
-      else if (!admin) l.by = user;
-    }
-  }
-  const body = JSON.stringify(list);
-  if (enc.encode(body).length > 1900000) return err("数据太大", 413);
-  const v = await writeDoc(env, SHARED, body, cur.v);
-  return v === null ? err("数据已在别处更新", 409) : J({ ok: true, v });
-}
-async function teacherNames(env) {
-  const out = [];
-  let cursor;
-  do {
-    const r = await env.NOTES.list({ prefix: "user:", cursor });
-    for (const k of r.keys) {
-      const name = k.name.slice(5), rec = await getUser(env, name);
-      if (rec && statusOf(env, rec) === "active" && permOf(env, name, rec).crm) out.push(name);
-    }
-    cursor = r.list_complete ? null : r.cursor;
-  } while (cursor);
-  return out;
-}
-// 删除账号时，他负责的学生退回待分配（避免同名新账号接手）
-async function unassign(env, name) {
-  for (let i = 0; i < 3; i++) {
-    const d = await readDoc(env, SHARED);
-    if (!d.body) return;
-    const list = JSON.parse(d.body).map(x => x.owner === name ? { ...x, owner: "" } : x);
-    if (await writeDoc(env, SHARED, JSON.stringify(list), d.v) !== null) return;
-  }
-  throw new Error("unassign failed");
-}
-
 /* ---------- 管理员与权限 ---------- */
 // rec.st："pending" 待审批 | "disabled" 已停用 | 没有或 "active" 正常（老账号不受影响）
 const QUOTA_DEF = 500, QUOTA_MAX = 10240; // MB
@@ -164,11 +99,11 @@ const isAdmin = (env, rec) => !!(env.ADMIN_EMAIL && rec && rec.e === mailOf(env.
 const statusOf = (env, rec) => isAdmin(env, rec) ? "active" : (rec.st || "active");
 function permOf(env, name, rec) {
   const p = rec.perm || { memo: true, music: true, upload: canUpload(env, name), quota: QUOTA_DEF };
-  return isAdmin(env, rec) ? { memo: true, music: true, crm: true, upload: true, quota: p.quota } : p;
+  return isAdmin(env, rec) ? { memo: true, music: true, upload: true, quota: p.quota } : p;
 }
 function cleanPerm(p) {
   const q = Math.floor(Number(p && p.quota));
-  return { memo: !!(p && p.memo), music: !!(p && p.music), upload: !!(p && p.upload), crm: !!(p && p.crm), quota: q >= 0 ? Math.min(q, QUOTA_MAX) : QUOTA_DEF };
+  return { memo: !!(p && p.memo), music: !!(p && p.music), upload: !!(p && p.upload), quota: q >= 0 ? Math.min(q, QUOTA_MAX) : QUOTA_DEF };
 }
 const STATUS_MSG = { pending: "账号正在等待管理员审批", disabled: "账号已被停用，请联系管理员" };
 
@@ -189,7 +124,6 @@ async function listUsers(env) {
 }
 // 彻底删除账号和它的全部数据
 async function removeUser(env, name, rec) {
-  await unassign(env, name);
   for (const s of await songList(env, name)) await env.NOTES.delete(`song:${name}:${s.id}`);
   await env.NOTES.delete("data:" + name);
   await env.NOTES.delete("crm:" + name);
@@ -524,18 +458,6 @@ export default {
       return J({ ok: true });
     }
 
-    // 学生管理：共享名单，管理员看全部，老师只看自己负责的
-    if (path === "/api/students") {
-      if (!perm.crm) return noAccess();
-      const admin = isAdmin(env, me.rec);
-      if (req.method === "GET") {
-        const d = await readStudents(env, user, admin);
-        if (!d.body) return err("请管理员先打开一次学生管理", 409);
-        const all = JSON.parse(d.body);
-        return J({ students: admin ? all : all.filter(x => x.owner === user), v: d.v, me: user, admin, teachers: admin ? await teacherNames(env) : [] });
-      }
-      if (req.method === "PUT") return saveStudents(req, env, user, admin);
-    }
     if (path === "/api/notes") {
       if (!perm.memo) return noAccess();
       if (req.method === "GET") {
