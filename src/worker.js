@@ -247,6 +247,19 @@ export default {
       return J({ ok: true, email: mask(e) });
     }
 
+    // 解绑邮箱：需要当前密码。解绑后将无法通过邮箱找回密码
+    if (path === "/api/email/unbind" && post) {
+      const { p } = await body();
+      if (!me.rec.e) return err("当前没有绑定邮箱");
+      const r = await guardedCheck(env, user, me.rec, p);
+      if (r === "locked") return err("尝试次数过多，请 15 分钟后再试", 429);
+      if (r !== "ok") return err("当前密码不对", 403);
+      await env.NOTES.delete("email:" + me.rec.e);
+      const rec = Object.assign({}, me.rec); delete rec.e;
+      await putUser(env, user, rec);
+      return J({ ok: true });
+    }
+
     if (path === "/api/notes") {
       if (req.method === "GET") {
         return new Response((await env.NOTES.get("data:" + user)) || "{}", { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
