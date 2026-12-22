@@ -2257,21 +2257,49 @@ document.addEventListener("click", e => {
   drawLists(); $("#xdlg").showModal();
 });
 // 经营看板的九环节：本周数量
+let nineData = {};
 function nineHTML() {
-  const ws = weekStart(), prev = ws - 7 * DAY, from = dayOf(ws), count = f => studs.filter(f).length;
-  const touched = (a, b) => count(x => (x.touches || []).some(t => t.ts >= a && t.ts < b));
-  const sticky = at => count(x => isSticky(x, at)), diff = n => (n > 0 ? "+" : "") + n;
-  const invite = count(x => apptsOf(x).some(a => a.id >= ws && a.came !== "cancel") || x.logs.some(l => l.pr && l.ts >= ws));
-  const trial = count(x => apptsOf(x).some(a => a.kind === "试听" && a.came === "yes" && a.date >= from) || x.logs.some(l => l.type === "试听" && l.ok && l.ts >= ws));
-  const conv = count(x => { const d = bookOf(x).pays.filter(p => !p.undo && Number(p.hours) > 0 && p.amount > 0).map(p => p.date).sort()[0]; return d >= from && d <= today(); });
-  const used = studs.reduce((n, x) => n + usesOf(x).filter(t => t >= ws).length, 0);
-  const kept = count(x => keptSince(x, ws));
+  const ws = weekStart(), prev = ws - 7 * DAY, last = Date.now() - 7 * DAY, from = dayOf(ws), pick = f => studs.filter(f), diff = n => (n > 0 ? "+" : "") + n;
+  const touched = (a, b) => pick(x => (x.touches || []).some(t => t.ts >= a && t.ts < b));
+  const sticky = at => pick(x => isSticky(x, at));
+  const invite = pick(x => apptsOf(x).some(a => a.id >= ws && a.came !== "cancel") || x.logs.some(l => l.pr && l.ts >= ws));
+  const trial = pick(x => apptsOf(x).some(a => a.kind === "试听" && a.came === "yes" && a.date >= from) || x.logs.some(l => l.type === "试听" && l.ok && l.ts >= ws));
+  const conv = pick(x => { const d = bookOf(x).pays.filter(p => !p.undo && Number(p.hours) > 0 && p.amount > 0).map(p => p.date).sort()[0]; return d >= from && d <= today(); });
+  const lessons = x => usesOf(x).filter(t => t >= ws).length, used = pick(lessons), total = used.reduce((n, x) => n + lessons(x), 0);
+  const kept = pick(x => keptSince(x, ws)), refs = pick(x => x.ref && !x.imported && x.id >= ws);
+  const now = sticky(Date.now()), before = sticky(last), reach = touched(ws, Infinity);
+  const leads = pick(x => !x.imported && x.id >= ws && CH.includes(x.source));
+  const counted = allDocs().flatMap(([, d]) => d.counts).filter(c => c.ts >= ws && CH.includes(c.ch));
+  const circles = CH.reduce((n, k) => n + circle(ws, k), 0);
+  const names = (L, note = () => "") => L.slice(0, 200).map(x => `<button class="link" data-s="edit" data-id="${Number(x.id)}">${esc(x.name)}${note(x) ? " · " + esc(note(x)) : ""}</button>`).join("") +
+    (L.length > 200 ? `<div class="rd">另有 ${L.length - 200} 人未列出</div>` : "") || `<div class="rd">暂无</div>`;
+  const keptNote = x => bookOf(x).pays.filter(p => isRenew(x, p) && p.date >= from && p.date <= today()).map(p => `${p.date.slice(5)} 缴 ${p.amount} 元`).join("、") || "手动标记，无缴费记录";
+  const gained = now.filter(x => !before.includes(x)), lost = before.filter(x => !now.includes(x));
+  nineData = {
+    圈: names(leads, x => x.source) + CH.map(k => [k, counted.filter(c => c.ch === k).reduce((n, c) => n + c.n, 0)]).filter(c => c[1]).map(([k, n]) => `<div class="rd">${k}：另有 ${n} 条只记了数量，没有名单</div>`).join(""),
+    养: names(reach),
+    增: `<div>当前 ${now.length} 人</div>${names(now)}<div>比 7 天前新增 ${gained.length} 人</div>${names(gained)}<div>减少 ${lost.length} 人</div>${names(lost)}`,
+    邀: names(invite), 体: names(trial), 转: names(conv),
+    消: names(used, x => lessons(x) + " 课时"),
+    留: names(kept, keptNote),
+    裂: names(refs)
+  };
   const rate = (a, b) => b ? "转化 " + Math.round(a / b * 100) + "%" : "";
-  const now = sticky(Date.now()), reach = touched(ws, Infinity);
-  const cells = [["圈", CH.reduce((n, k) => n + circle(ws, k), 0), "新线索"], ["养", reach, "较上周 " + diff(reach - touched(prev, ws))], ["增", now, "净增 " + diff(now - sticky(Date.now() - 7 * DAY))],
-    ["邀", invite, "人"], ["体", trial, rate(trial, invite)], ["转", conv, rate(conv, trial)], ["消", used, "课时"], ["留", kept, "续费人"], ["裂", count(x => x.ref && !x.imported && x.id >= ws), "转介绍咨询"]];
-  return `<h4>本周九环节</h4><div style="display:flex;gap:.5rem;overflow-x:auto;text-align:center">` + cells.map(([k, v, note]) => `<div style="flex:1;min-width:4.5rem"><div>${k}</div><b style="font-size:1.4rem">${v}</b><div class="rd">${note}</div></div>`).join("") + `</div><div class="rd">转化率按本周两环节人数相除，不一定是同一批人。</div>`;
+  const n = L => L.length;
+  const cells = [["圈", circles, "新线索"], ["养", n(reach), "较上周 " + diff(n(reach) - n(touched(prev, ws)))], ["增", n(now), "净增 " + diff(n(now) - n(before))],
+    ["邀", n(invite), "人"], ["体", n(trial), rate(n(trial), n(invite))], ["转", n(conv), rate(n(conv), n(trial))], ["消", total, "课时"], ["留", n(kept), "续费人"], ["裂", n(refs), "转介绍咨询"]];
+  return `<h4>本周九环节</h4><div style="display:flex;gap:.5rem;overflow-x:auto;text-align:center">` + cells.map(([k, v, note]) => `<button type="button" data-nine="${k}" aria-expanded="false" style="flex:1;min-width:4.5rem;padding:.3rem 0"><div>${k}</div><b style="font-size:1.4rem">${v}</b><div class="rd">${note}</div></button>`).join("") + `</div><div id="nine-detail" style="max-height:16rem;overflow:auto" hidden></div><div class="rd">点某一项看明细。转化率按本周两环节人数相除，不一定是同一批人。</div>`;
 }
+// 点开看明细，再点一次收起
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-nine]"); if (!t) return;
+  const box = $("#nine-detail"), open = t.getAttribute("aria-expanded") !== "true";
+  for (const c of document.querySelectorAll("[data-nine]")) { c.setAttribute("aria-expanded", "false"); c.style.borderColor = ""; }
+  box.hidden = !open;
+  if (!open) return;
+  t.setAttribute("aria-expanded", "true"); t.style.borderColor = "currentColor";
+  box.innerHTML = `<b>${t.dataset.nine}</b>` + nineData[t.dataset.nine];
+});
 
 function route() {
   const h = location.hash.slice(1);
