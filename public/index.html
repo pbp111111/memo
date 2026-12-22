@@ -178,8 +178,9 @@ header{flex-wrap:wrap}header button{white-space:nowrap}
   </div>
   <div id="students" hidden>
     <a class="back" href="#">‹ 桌面</a>
-    <header><h1>学生管理</h1><button data-k="open">市场线</button><button data-rv="open">活动复盘</button><button data-fx="open">漏斗分析</button><button data-c="keep">续费留班</button><button data-x="open">扩科、回流、转介绍</button><button data-s="batch">批量回访（结课 / 未报名）</button><button data-b="open">经营看板</button><button data-cp="open" hidden>校区汇总</button><button data-s="stats">经营统计</button><button data-s="import">批量导入</button><button data-s="csv">导出表格</button><button data-s="backup">备份</button><button data-s="restore">恢复</button><input type="file" id="sfile" accept=".json" hidden><button class="pri" data-s="add">添加学生</button></header>
+    <header><h1>学生管理</h1><button data-k="open">市场线</button><button data-rv="open">活动复盘</button><button data-fx="open">漏斗分析</button><button data-c="keep">续费留班</button><button data-b="open">经营看板</button><button data-cp="open" hidden>校区汇总</button><button data-s="stats">经营统计</button><button data-s="import">批量导入</button><button data-s="csv">导出表格</button><button data-s="backup">备份</button><button data-s="restore">恢复</button><input type="file" id="sfile" accept=".json" hidden><button class="pri" data-s="add">添加学生</button></header>
     <div class="row"><input type="text" id="sq" placeholder="搜索姓名、电话、课程" aria-label="搜索学生"><select id="so" aria-label="负责老师筛选" hidden></select><select id="sf" aria-label="状态筛选"><option value="">全部</option><option>意向</option><option>在读</option><option>结课</option><option>未报名</option></select></div>
+    <div class="row"><button data-s="batch">批量回访（结课 / 未报名）</button><button data-x="open">扩科、回流、转介绍</button></div>
     <div id="sact"></div>
     <div id="stodo"></div>
     <div class="flt" id="sstage" style="flex-wrap:wrap"></div>
@@ -252,7 +253,7 @@ header{flex-wrap:wrap}header button{white-space:nowrap}
 <dialog id="kdlg"><h3>续费留班</h3>
 <div class="row"><input type="number" id="k-year" aria-label="年份"><select id="k-batch" aria-label="批次"></select><select id="k-owner" aria-label="老师"></select></div>
 <div id="k-sum"></div><div class="row"><button data-c="gen">把在读学生加入名单</button></div><div id="k-list"></div>
-<details id="k-set"><summary>续费标准、人次目标和节点日期</summary><div id="k-cfg"></div><button data-c="cfg">保存设置</button></details>
+<details id="k-set"><summary>人次目标和节点日期</summary><div id="k-cfg"></div><button data-c="cfg">保存设置</button></details>
 <div class="row"><button data-c="kclose">关闭</button></div></dialog>
 <dialog id="cpdlg" aria-labelledby="cp-title"><h3 id="cp-title"></h3><div id="cp-tel"></div>
   <div class="fld"><label for="cp-kind">话术模板</label><select id="cp-kind"></select></div>
@@ -308,7 +309,7 @@ header{flex-wrap:wrap}header button{white-space:nowrap}
   <div class="fld"><label for="l-subj">科目</label><input type="text" id="l-subj" list="subjs" maxlength="12"><datalist id="subjs"><option>语文</option><option>数学</option><option>英语</option><option>物理</option><option>化学</option></datalist></div></div>
   <div class="fld"><label for="l-hours">课时数（只收预付款可不填；退费时金额和课时填负数）</label><input type="text" id="l-hours"></div>
   <div class="fld"><label for="l-note">备注</label><input type="text" id="l-note" maxlength="100"></div>
-  <label style="display:block"><input type="checkbox" id="l-renew" style="width:auto"> 续费（老生缴费达到续费标准时默认勾选）</label>
+  <label style="display:block"><input type="checkbox" style="width:auto" id="l-renew"> 续费（为下一期缴费；首次报名、补缴、分期不勾）</label>
   <div class="acts"><button data-s="lclose">关闭</button><span class="sp"></span><button class="pri" data-s="pay">记缴费</button></div>
   <button class="link" data-s="assign" id="l-assign" hidden>把未分科的课时归到上面填的科目</button>
   <div id="l-list"></div>
@@ -1272,16 +1273,35 @@ function careTodo() {
   return g("该续费了", renewNote) + g("消课跟进", absentNote) +
     g("节点提醒", x => x.status === "在读" ? nodeList(x).filter(([key, , due]) => due && !x.nodes?.[key]).map(n => n[1]).join("、") : "");
 }
-// 缴费后自动记“续了”：只记最早加入、还没续上的一个名单；撤销该笔缴费则退回
+// 续费口径：老生为下一期缴费。扩科、111 卡、撤销、退费都不算
+const NOT_RENEW = ["扩科", "520 扩科", "111 卡"];
+const paidBefore = (x, p) => bookOf(x).init > 0 || (x.imported && ["在读", "结课"].includes(x.status)) ||
+  bookOf(x).pays.some(q => !q.undo && q.amount > 0 && q.date < p.date);
+const OWE = /补缴|补交|分期|尾款|欠/;
+// 登记时勾过的以勾选为准；以前的记录按“老生再次缴费”推断
+const isRenew = (x, p) => !p.undo && p.amount > 0 && !NOT_RENEW.includes(p.prog) && (p.renew ?? (paidBefore(x, p) && !OWE.test(p.note || "")));
+// 缴费后自动记“续了”：优先对上手动标过、还没缴费记录的名单，否则记最早一个没续上的
 function autoRenew(before, after) {
   if (!after.renew) return after;
-  const old = new Set(bookOf(before).pays.map(p => p.ts)), pays = bookOf(after).pays, renew = copy(after.renew);
-  for (const e of Object.values(renew)) if (e.pay && pays.some(p => p.ts === e.pay && p.undo)) { e.r = ""; delete e.pay; }
-  for (const p of pays.filter(p => !old.has(p.ts) && !p.undo && (p.renew ?? !["扩科", "520 扩科", "111 卡"].includes(p.prog)))) {
-    const e = Object.values(renew).filter(e => e.r !== "yes").sort((a, b) => a.at - b.at)[0];
-    if (e) Object.assign(e, { r: "yes", pay: p.ts });
+  const had = new Set(bookOf(before).pays.filter(p => isRenew(before, p)).map(p => p.ts));
+  const pays = bookOf(after).pays, now = new Set(pays.filter(p => isRenew(after, p)).map(p => p.ts)), renew = copy(after.renew);
+  for (const e of Object.values(renew)) if (e.pay && pays.some(p => p.ts === e.pay && (p.undo || (had.has(p.ts) && !now.has(p.ts))))) {
+    if (!e.yes) e.r = "";
+    delete e.pay;
+  }
+  for (const ts of [...now].filter(t => !had.has(t))) {
+    const L = Object.values(renew).sort((a, b) => a.at - b.at);
+    if (L.some(e => e.pay === ts)) continue;
+    const e = L.find(e => e.r === "yes" && e.yes && !e.pay) || L.find(e => e.r !== "yes");
+    if (e) Object.assign(e, { r: "yes", pay: ts });
   }
   return { ...after, renew };
+}
+// 本周是否留下：本周的续费缴费，或本周手动标的“续了”（已手动标过的，补录缴费时不再算一次）
+function keptSince(x, ws) {
+  const from = dayOf(ws), L = Object.values(x.renew || {}), marked = new Set(L.filter(e => e.yes).map(e => e.pay));
+  return L.some(e => e.r === "yes" && e.yes >= ws) ||
+    bookOf(x).pays.some(p => isRenew(x, p) && p.date >= from && p.date <= today() && !marked.has(p.ts));
 }
 const ticks = (items, on, attr) => items.map(([key, label]) => `<label style="display:block"><input type="checkbox" style="width:auto" data-${attr}="${esc(key)}" ${on(key) ? "checked" : ""}> ${esc(label)}</label>`).join("");
 const week = () => new Date(weekStart()).toLocaleDateString("sv-SE");
@@ -1301,9 +1321,9 @@ const keepList = () => studs.filter(x => x.renew?.[batchKey()] && (!team.admin |
 function drawKeep() {
   const key = batchKey(), L = keepList(), yes = L.filter(x => x.renew[key].r === "yes").length, no = L.filter(x => x.renew[key].r === "no").length;
   const goal = mcfg().keep?.[$("#k-batch").value] ?? BATCH[$("#k-batch").value];
-  $("#k-sum").innerHTML = `<div class="log">名单 ${L.length} 人，续了 <b>${yes}</b>，没续 ${no}<br>留班率 <b>${L.length ? Math.round(yes / L.length * 100) + "%" : "暂无名单"}</b>` +
+  $("#k-sum").innerHTML = `<div class="log">名单 ${L.length} 人，续了 <b>${yes}</b>（其中 ${L.filter(x => x.renew[key].r === "yes" && !x.renew[key].pay).length} 人没有对应缴费），没续 ${no}<br>留班率 <b>${L.length ? Math.round(yes / L.length * 100) + "%" : "暂无名单"}</b>` +
     (!team.admin || $("#k-owner").value === "*" ? `<br>目标 ${goal} 人次，还差 <b>${Math.max(0, goal - yes)}</b>` : "") + "</div>";
-  $("#k-list").innerHTML = L.map(x => { const e = x.renew[key]; return `<button class="link" data-c="open" data-id="${Number(x.id)}">${esc(x.name)} · ${x.cls ? x.cls + " 类 · " : ""}${e.r === "yes" ? (e.pay ? "续了" : "续了（手动，未关联缴费）") : e.r === "no" ? "没续 " + esc(e.why || "") : "跟进中"}</button>`; }).join("");
+  $("#k-list").innerHTML = L.map(x => { const e = x.renew[key]; return `<button class="link" data-c="open" data-id="${Number(x.id)}">${esc(x.name)} · ${x.cls ? x.cls + " 类 · " : ""}${e.r === "yes" ? "续了" + (e.pay ? "" : "（无缴费记录" + (e.yes ? "，" + dayOf(e.yes) + " 标记" : "") + "）") : e.r === "no" ? "没续 " + esc(e.why || "") : "跟进中"}</button>`; }).join("");
 }
 function openKeep() {
   $("#k-year").value ||= new Date().getFullYear();
@@ -1311,8 +1331,7 @@ function openKeep() {
   $("#k-owner").hidden = !team.admin; $("#k-owner").innerHTML = `<option value="*">全部老师</option>` + ownerOptions(""); $("#k-owner").value = "*";
   const c = mcfg();
   $("#k-set").hidden = !team.admin || !mkt;
-  $("#k-cfg").innerHTML = [["hours", "续费：单笔课时超过"], ["amount", "续费：或单笔金额超过（元）"]].map(([k, n]) => `<label class="row">${n}<input type="number" min="0" data-xu="${k}" value="${renewRule()[k] ?? ""}" placeholder="不用"></label>`).join("") +
-    Object.entries(BATCH).map(([k, v]) => `<label class="row">${k}<input type="number" data-goal="${k}" value="${c.keep?.[k] ?? v}"></label>`).join("") +
+  $("#k-cfg").innerHTML = Object.entries(BATCH).map(([k, v]) => `<label class="row">${k}<input type="number" data-goal="${k}" value="${c.keep?.[k] ?? v}"></label>`).join("") +
     NODES.map(k => `<label class="row">${k}<input type="date" data-day="${k}" value="${c.nodes?.[k] || ""}"></label>`).join("");
   drawKeep(); $("#kdlg").showModal();
 }
@@ -1328,14 +1347,18 @@ document.addEventListener("click", async e => {
     const c = { ...mkt.cfg.body, keep: {}, nodes: {} };
     for (const i of $("#k-cfg").querySelectorAll("[data-goal]")) c.keep[i.dataset.goal] = Number(i.value) || 0;
     for (const i of $("#k-cfg").querySelectorAll("[data-day]")) c.nodes[i.dataset.day] = i.value;
-    c.renew = {};
-    for (const i of $("#k-cfg").querySelectorAll("[data-xu]")) c.renew[i.dataset.xu] = i.value.trim() === "" ? null : Math.max(0, Number(i.value) || 0);
     if (await mktPut("?cfg=1", c, mkt.cfg.v)) { drawKeep(); drawStudents(); alert("设置已保存"); }
   } else if (a === "gen") {
     const key = batchKey(), o = $("#k-owner").value;
     const add = studs.filter(x => x.status === "在读" && !x.renew?.[key] && (!team.admin || o === "*" || (x.owner || "") === o));
     if (!add.length || !confirm(`把 ${add.length} 名在读学生加入“${key}”名单？`)) return;
-    const ids = new Set(add.map(x => x.id)), list = studs.map(x => ids.has(x.id) ? { ...x, renew: { ...x.renew, [key]: { r: "", at: Date.now() } } } : x);
+    // 建名单前 60 天内已续费、且没记到别的名单上的，直接记“续了”
+    const joined = x => {
+      const used = new Set(Object.values(x.renew || {}).map(e => e.pay)), since = dayOf(Date.now() - 60 * DAY);
+      const p = bookOf(x).pays.find(p => isRenew(x, p) && p.date >= since && !used.has(p.ts));
+      return { r: p ? "yes" : "", at: Date.now(), ...(p && { pay: p.ts }) };
+    };
+    const ids = new Set(add.map(x => x.id)), list = studs.map(x => ids.has(x.id) ? { ...x, renew: { ...x.renew, [key]: joined(x) } } : x);
     b.disabled = true;
     const r = await putStudents(list).catch(() => null), d = await r?.json().catch(() => ({}));
     b.disabled = false;
@@ -1353,7 +1376,7 @@ document.addEventListener("click", async e => {
       else if (s.value === "no" && !why) return alert("请填写没续的原因");
       else {
         const e = n.renew[k];
-        if (s.value !== "yes") delete e.on; else if (e.r !== "yes") e.on = Date.now();
+        if (s.value !== "yes") { delete e.yes; delete e.pay; } else if (e.r !== "yes") e.yes = Date.now();
         Object.assign(e, { r: s.value, why });
       }
     }
@@ -1548,35 +1571,30 @@ function withBook(x, book, base = x) {
 let lbase = null; // 台账窗口里看到的资料
 function drawLedger() {
   const b = bookOf(lbase);
-  const rows = b.pays.map(p => ({ ...p, kind: "pays", text: `缴费 ${p.date}，${p.prog || "未选项目"}，${p.subj || lbase.initSubj || "未分科"}，${p.amount} 元，${p.hours} 课时${p.renew ? "，续费" : ""} ${p.note}` }))
+  const rows = b.pays.map(p => ({ ...p, kind: "pays", text: `缴费 ${p.date}，${p.prog || "未选项目"}，${p.subj || lbase.initSubj || "未分科"}，${p.amount} 元，${p.hours} 课时 ${p.note}${isRenew(lbase, p) ? "，续费" : ""}` }))
     .concat(b.uses.map(u => ({ ...u, kind: "uses", text: `上课 ${fmt(u.ts)}，${u.subj || lbase.initSubj || "未分科"}，扣 1 课时` }))).sort((a, c) => c.ts - a.ts);
   $("#l-title").textContent = "缴费和课时：" + lbase.name;
   $("#l-sum").textContent = `${leftText(lbase)}（合计 ${lbase.left}，期初 ${b.init}）`;
   $("#l-assign").hidden = !!lbase.initSubj || !balances(lbase).some(([k]) => !k);
-  $("#l-list").innerHTML = rows.map(r => `<div class="log">${r.undo ? `<s>${esc(r.text)}</s> <small>${fmt(r.undo)} 撤销</small>` : `${esc(r.text)} <button class="link" data-s="undo" data-kind="${r.kind}" data-id="${Number(r.ts)}">撤销</button>`}</div>`).join("") || `<div class="empty">还没有缴费或上课记录。</div>`;
+  $("#l-list").innerHTML = rows.map(r => `<div class="log">${r.undo ? `<s>${esc(r.text)}</s> <small>${fmt(r.undo)} 撤销</small>` : `${esc(r.text)} <button class="link" data-s="undo" data-kind="${r.kind}" data-id="${Number(r.ts)}">撤销</button>${r.kind === "pays" && r.amount > 0 && !NOT_RENEW.includes(r.prog) ? ` <button class="link" data-s="flag" data-id="${Number(r.ts)}">${isRenew(lbase, r) ? "改为不算续费" : "改为续费"}</button>` : ""}`}</div>`).join("") || `<div class="empty">还没有缴费或上课记录。</div>`;
 }
-// 续费标准：管理员在续费留班里设定；null 表示这一项不用
-const renewRule = () => mcfg().renew || { hours: 15, amount: null };
-// “续费”默认值：老生交下一期才勾；老师手动改过后不再覆盖
-function renewGuess(x, prog, amount, hours) {
-  const b = bookOf(x), old = x.imported || b.init > 0 || b.uses.some(u => !u.undo) || b.pays.some(p => !p.undo && p.amount > 0);
-  if (!old || amount < 0 || ["扩科", "520 扩科", "111 卡", "老生回流", "常规招新", "转介绍"].includes(prog)) return false;
-  const t = renewRule();
-  return !!prog && (t.hours != null && hours > t.hours || t.amount != null && amount > t.amount);
-}
-let renewTouched = false;
-function setRenew() {
-  if (!renewTouched) $("#l-renew").checked = renewGuess(lbase, $("#l-prog").value, Number($("#l-amount").value), Number($("#l-hours").value));
-}
-for (const k of ["prog", "amount", "hours"]) $("#l-" + k).addEventListener("input", setRenew);
-$("#l-renew").onchange = () => renewTouched = true;
 function openLedger(id) {
   lbase = copy(studs.find(x => x.id === id));
   $("#l-date").value = today();
   for (const k of ["amount", "hours", "note", "prog", "subj"]) $("#l-" + k).value = "";
-  renewTouched = false; $("#l-renew").checked = false;
+  renewTouched = false; guessRenew();
   drawLedger(); $("#ldlg").showModal();
 }
+// 默认值：老生、非扩科类、不像补欠款时勾上；老师手动改过就不再动
+let renewTouched = false;
+function guessRenew() {
+  const v = k => $("#l-" + k).value.trim(), box = $("#l-renew"), off = NOT_RENEW.includes(v("prog")) || Number(v("amount")) < 0;
+  box.disabled = off;
+  if (off) box.checked = false;
+  else if (!renewTouched) box.checked = !!paidBefore(lbase, { date: v("date") }) && !OWE.test(v("note")) &&
+    !(lbase.left < 0 && Number(v("hours")) <= -lbase.left);
+}
+$("#ldlg").addEventListener("input", e => { if (e.target.id === "l-renew") renewTouched = true; else guessRenew(); });
 async function saveLedger(book) {
   const after = withBook(lbase, book), r = await commit(lbase, after);
   if (r === "ok") { lbase = copy(after); drawLedger(); return true; }
@@ -1599,9 +1617,12 @@ document.addEventListener("click", async e => {
     if (!v("prog")) return alert("请选择招生项目");
     if (await saveLedger({ ...b, pays: b.pays.concat({ ts: Date.now(), date: v("date"), amount, hours, note: v("note"), prog: v("prog"), renew: $("#l-renew").checked, ...(v("subj") && { subj: v("subj") }) }) })) {
       for (const k of ["amount", "hours", "note", "prog", "subj"]) $("#l-" + k).value = "";
-      renewTouched = false; $("#l-renew").checked = false;
+      renewTouched = false; guessRenew();
       alert(`缴费已记下。趁现在请 ${lbase.name} 和家长推荐朋友，新学生资料里的“介绍人”填 ${lbase.name}。`);
     }
+  } else if (a === "flag") {
+    const b = bookOf(lbase), id = Number(t.dataset.id);
+    await saveLedger({ ...b, pays: b.pays.map(p => p.ts === id ? { ...p, renew: !isRenew(lbase, p) } : p) });
   } else if (a === "assign") {
     const s = $("#l-subj").value.trim();
     if (!s) return alert("请先在“科目”里填写科目名称");
@@ -2240,10 +2261,7 @@ function nineHTML() {
   const trial = count(x => apptsOf(x).some(a => a.kind === "试听" && a.came === "yes" && a.date >= from) || x.logs.some(l => l.type === "试听" && l.ok && l.ts >= ws));
   const conv = count(x => { const d = bookOf(x).pays.filter(p => !p.undo && Number(p.hours) > 0 && p.amount > 0).map(p => p.date).sort()[0]; return d >= from && d <= today(); });
   const used = studs.reduce((n, x) => n + usesOf(x).filter(t => t >= ws).length, 0);
-  // 留：本周缴费勾了“续费”的，加上本周手动标“续了”的；按人数算
-  const kept = count(x => { const pays = bookOf(x).pays;
-    return pays.some(p => !p.undo && p.renew && p.date >= from && p.date <= today()) || Object.values(x.renew || {}).some(e => e.r === "yes" &&
-      (e.pay ? e.pay >= ws && pays.find(p => p.ts === e.pay)?.renew === undefined : e.on >= ws)); });
+  const kept = count(x => keptSince(x, ws));
   const rate = (a, b) => b ? "转化 " + Math.round(a / b * 100) + "%" : "";
   const now = sticky(Date.now()), reach = touched(ws, Infinity);
   const cells = [["圈", CH.reduce((n, k) => n + circle(ws, k), 0), "新线索"], ["养", reach, "较上周 " + diff(reach - touched(prev, ws))], ["增", now, "净增 " + diff(now - sticky(Date.now() - 7 * DAY))],
