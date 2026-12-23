@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="备忘录">
+<meta name="theme-color" content="#2f6fed">
+<title>我的备忘录 · JZFD</title>
+<style>
+:root{--bg:#f6f7f4;--fg:#1d2327;--mut:#79818a;--line:#dfe2dc;--card:#fff;--c0:#2f6fed;--c1:#d98a00;--c2:#8a4fd1;--c3:#1f9d62;--red:#d6452f}
+@media(prefers-color-scheme:dark){:root{--bg:#131619;--fg:#e8eaec;--mut:#8b939b;--line:#2a2f34;--card:#1b1f23;--c0:#6c9bff;--c1:#f0b13a;--c2:#b58af0;--c3:#4cc790;--red:#ff7a63}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:1rem 1rem 4rem}
+header{display:flex;align-items:baseline;gap:.75rem;margin:.5rem 0 1rem}
+header h1{font-size:1.4rem;margin:0;flex:1}
+#stat{color:var(--mut);font-size:.8rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.link{border:0;background:none;color:var(--mut);padding:.2rem .4rem;font-size:.85rem}
+button.on{border-color:var(--fg);font-weight:600}
+input[type=text],input[type=date],input[type=password],input[type=email],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.tabs{display:flex;gap:.1rem;border-bottom:1px solid var(--line);margin-bottom:1rem;overflow-x:auto}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:none;color:var(--mut);padding:.5rem .9rem;white-space:nowrap}
+.tabs button.on{color:var(--fg);box-shadow:inset 0 -2px var(--fg);font-weight:600}
+.row{display:flex;gap:.5rem;margin-bottom:1rem}
+.row input,.row select{flex:1}
+.row select{max-width:7rem}
+ul{list-style:none;margin:0;padding:0}
+.note{display:flex;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.note span{flex:1;word-break:break-word}
+.done{text-decoration:line-through;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:1.5rem 0}
+h3{font-size:.95rem;margin:1.4rem 0 .4rem}
+.cy{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.cy-h{padding:.8rem 1rem;cursor:pointer}
+.cy-t{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.cy-t b{flex:1;word-break:break-word}
+.rd{color:var(--mut);font-size:.8rem}
+.loop{display:flex;gap:4px;margin:.6rem 0 .2rem}
+.loop i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.loop i.p{background:var(--s)}
+.loop i.c{background:var(--s);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--s)}
+.sn{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)}
+.sn .c{color:var(--fg);font-weight:600}
+.cy-b{padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.cy-b label{display:block;margin:.9rem 0 .25rem;font-size:.85rem;color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:.6rem 0}
+.bar div{height:100%;border-radius:3px;background:var(--c1)}
+.acts{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.acts .sp{flex:1}
+.log{font-size:.9rem;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.log small{color:var(--mut);margin-right:.5rem}
+.hist{margin-top:1rem;font-size:.9rem;color:var(--mut)}
+.hist div{padding:.4rem 0;border-top:1px dashed var(--line)}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 .5rem;color:var(--mut)}
+.late{color:var(--red);border-color:var(--red)}
+.two{display:flex;gap:.5rem}.two>div{flex:1}
+.flt{display:flex;gap:.4rem;margin-bottom:.8rem}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:.5rem}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem;text-align:center}
+.kpi b{display:block;font-size:1.25rem}.kpi small{color:var(--mut);font-size:.72rem}
+.trend{display:flex;align-items:flex-end;gap:4px;height:70px;border-bottom:1px solid var(--line);margin:.3rem 0}
+.trend i{flex:1;background:var(--c2);border-radius:3px 3px 0 0;min-height:4px}
+.les{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.les small{display:block;color:var(--mut)}
+.fld{margin-bottom:.6rem}
+.fld label{display:block;font-size:.8rem;color:var(--mut)}
+.cd{display:flex;gap:.5rem}.cd input{flex:1}.cd button{white-space:nowrap}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;width:min(92vw,420px);padding:1rem 1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3:first-child{margin-top:0}
+dialog input{margin:.25rem 0 .5rem}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}
+.usr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.75rem}
+.usr b{word-break:break-all}
+.usr .ck{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;margin-top:.5rem;font-size:.9rem}
+.usr .ck input[type=number]{width:5.5rem;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.2rem .4rem;font:inherit;color:inherit}
+.usr .acts{margin-top:.7rem}
+.danger{color:var(--red)!important}
+[hidden]{display:none!important}
+.wrap{padding-top:calc(1rem + env(safe-area-inset-top));padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
+a.back{color:var(--c0);text-decoration:none;display:inline-block;padding:.3rem 0}
+#clock{font-size:3.6rem;font-weight:200;line-height:1.1;text-align:center;margin-top:2rem}
+#date{text-align:center;color:var(--mut);margin-bottom:2.5rem}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem .5rem}
+.icons a{color:inherit;text-decoration:none;text-align:center;font-size:.82rem}
+.icons img,.icons .tile{display:block;width:62px;height:62px;border-radius:15px;margin:0 auto .3rem}
+.icons .tile{background:var(--fg);color:var(--bg);font-size:1.6rem;line-height:62px}
+.foot{margin-top:3rem;text-align:center}
+.song{cursor:pointer}.song.on span{color:var(--c0);font-weight:600}
+#player{position:sticky;bottom:env(safe-area-inset-bottom);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem;margin-top:1rem;text-align:center}
+#player input{width:100%}
+#pname{word-break:break-word}
+header{flex-wrap:wrap}header button{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="login">
+  <h1>我的备忘录</h1>
+  <p style="color:var(--mut)" id="lhint">登录后，数据跟着账号走，换设备也能同步。</p>
+  <div class="fld" id="f-usr"><label for="usr">账号</label>
+    <input type="text" id="usr" placeholder="3 到 20 位，字母、数字、下划线或汉字" autocomplete="username"></div>
+  <div class="fld" id="f-mail" hidden><label for="mail">邮箱（用于验证身份和找回密码）</label>
+    <input type="email" id="mail" placeholder="name@example.com" autocomplete="email"></div>
+  <div class="fld" id="f-code" hidden><label for="code">邮箱验证码</label>
+    <div class="cd"><input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="6 位数字" autocomplete="one-time-code"><button id="cbtn" data-a="sendcode">发送验证码</button></div></div>
+  <div class="fld" id="f-pwd"><label for="pwd" id="plbl">密码</label>
+    <input type="password" id="pwd" placeholder="至少 6 位" autocomplete="current-password"></div>
+  <div id="legbox" hidden class="fld">
+    <label for="leg">旧口令（可选）：填了会把原来的备忘和循环迁移到新账号</label>
+    <input type="text" id="leg" placeholder="以前用来进入的口令" autocomplete="off">
+  </div>
+  <div class="acts" style="margin-top:.4rem"><button class="pri" id="lbtn" data-a="login">登录</button><button class="link" id="mbtn" data-a="regmode">没有账号？注册</button><button class="link" id="fbtn" data-a="resetmode">忘记密码？</button></div>
+</div>
+<div id="app" hidden>
+  <div id="home">
+    <div id="clock"></div><div id="date"></div>
+    <nav class="icons">
+      <a href="#memo" id="i-memo"><img src="data:image/png;base64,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" alt="">备忘录</a>
+      <a href="#music" id="i-music"><img src="data:image/png;base64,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" alt="">音乐</a>
+      <a href="#cube" id="i-cube" hidden><span class="tile" aria-hidden="true" style="background:#139e5b;color:#fff">魔</span>三阶魔方</a>
+      <a href="#bad" id="i-bad" hidden><span class="tile" aria-hidden="true" style="background:#d98a00;color:#fff">羽</span>羽毛球课堂</a>
+      <a href="#admin" id="i-admin" hidden><span class="tile" aria-hidden="true">管</span>账号管理</a>
+    </nav>
+    <div class="foot"><button class="link" data-a="passwd">账号安全</button><button class="link" data-a="logout">退出登录</button></div>
+  </div>
+  <div id="music" hidden>
+    <a class="back" href="#">‹ 桌面</a>
+    <header><h1>音乐</h1><button class="pri" data-m="add">添加歌曲</button></header>
+    <input type="file" id="files" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg" multiple hidden>
+    <div class="msg" id="localbox" hidden>这台设备上还有 <b id="localn"></b> 首歌没上传。 <button data-m="sync">上传到云端</button></div>
+    <div class="rd" id="upstat" role="status"></div>
+    <ul id="songs"></ul>
+    <div id="player">
+      <div id="pname" class="rd">未在播放</div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度">
+      <div class="rd" id="ptime">0:00 / 0:00</div>
+      <button data-m="prev">上一首</button> <button class="pri" data-m="toggle" id="pbtn">播放</button> <button data-m="next">下一首</button> <button data-m="mode" id="mode">列表循环</button>
+    </div>
+    <audio id="au"></audio>
+  </div>
+  <div id="cube" hidden>
+    <a class="back" href="#">‹ 桌面</a>
+  </div>
+  <div id="bad" hidden>
+    <a class="back" href="#">‹ 桌面</a>
+  </div>
+  <div id="admin" hidden>
+    <a class="back" href="#">‹ 桌面</a>
+    <header><h1>账号管理</h1><button data-ad="reload">刷新</button></header>
+    <div id="alist"></div>
+  </div>
+  <div id="memo" hidden>
+  <a class="back" href="#">‹ 桌面</a>
+  <header><h1>我的备忘录</h1><span id="stat"></span><span class="rd" id="who"></span><button class="link" data-a="passwd">账号安全</button><button class="link" data-a="logout">退出</button></header>
+  <div class="msg" id="nomail" hidden>还没有绑定邮箱，忘记密码时将无法找回账号。 <button class="link" data-a="passwd">去绑定</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  </div>
+</div>
+</div>
+<dialog id="dlg">
+  <h3>修改密码</h3>
+  <input type="password" id="op" placeholder="当前密码" autocomplete="current-password">
+  <input type="password" id="np" placeholder="新密码（至少 6 位）" autocomplete="new-password">
+  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dopw">修改密码</button></div>
+  <p class="rd">修改后，其他设备上的登录会全部失效。</p>
+  <h3>登录邮箱</h3>
+  <div class="rd" id="mcur"></div>
+  <input type="email" id="nm" placeholder="新邮箱" autocomplete="email">
+  <div class="cd"><input type="text" id="nc" inputmode="numeric" maxlength="6" placeholder="验证码" autocomplete="one-time-code"><button id="nbtn" data-a="sendbind">发送验证码</button></div>
+  <input type="password" id="mp" placeholder="当前密码（确认是你本人）" autocomplete="current-password" style="margin-top:.5rem">
+  <div class="acts" style="margin-top:.2rem"><button class="pri" data-a="dobind">绑定 / 更换邮箱</button><button data-a="dounbind">解绑邮箱</button><span class="sp"></span><button data-a="closedlg">关闭</button></div>
+</dialog>
+<template id="badtpl">
+<style>
+:root{color-scheme:light;--bg:#f6f7f4;--fg:#12261f;--card:#fff;--line:#c5d3cd;--court:#17704f;--hi:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131619;--fg:#e4efea;--card:#182a23;--line:#2f4a3f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131619;--fg:#e4efea;--card:#182a23;--line:#2f4a3f}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{margin:0 0 8px;font-size:1.6rem}
+h2{font-size:1.1rem;margin:20px 0 8px}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+ul{margin:6px 0;padding-left:1.2em}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.score{display:flex;gap:10px}
+.score button{flex:1;font-size:3.2rem;font-weight:700;line-height:1.2;padding:12px}
+.score small{display:block;font-size:.9rem;font-weight:400}
+svg{width:100%;display:block;margin:12px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{border:2px solid var(--court);font-weight:700}
+.no{text-decoration:line-through;opacity:.6}
+</style>
+<main>
+<h1>羽毛球课堂</h1>
+<nav id="nav"></nav>
+<section id="page"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),page=$('page');
+const skills={
+'握拍':{'正手握拍':['像握手一样握住拍柄，虎口对准拍柄窄面内侧','手指自然分开，掌心留空，击球瞬间才握紧'],'反手握拍':['拇指顶在拍柄宽面上发力','用于反手挑球、推扑和反手发球']},
+'发球':{'反手发小球':['持球于拍前，小幅向前推送','球贴网而过，落在前发球线附近'],'正手发高远球':['侧身站位，重心从后脚移到前脚','向前上方挥拍，让球飞到对方底线']},
+'击球':{'高远球':['侧身举拍，在头顶前上方的最高点击球','转体带动手臂，前臂内旋发力'],'杀球':['击球点比高远球更靠前','拍面向下压，落地后马上回中'],'吊球':['准备动作与高远球一致，迷惑对手','触球时减速，轻切球托'],'搓球与放网':['持拍手前伸，球越高处理越好','手指控制拍面，动作要小']},
+'步法':{'启动与回位':['对手击球瞬间轻跳分腿（启动步）','每次击球后回到中场附近'],'上网与后退':['上网最后一步用持拍侧脚跨出，脚跟先着地','后退先转髋侧身，用并步或交叉步']}};
+const drills=['新手每次练习前热身 10 分钟，重点活动肩、腕、膝、踝','对墙连续颠球或平抽，练手指发力','米字步法：从中心向六个点移动再回位'];
+
+// 动画：侧面击球轨迹 + 俯视步法。[人物x, 引拍角, 击球角, 随挥角, 弧线控制点, 落点, 飞行毫秒, 要点]
+const SHOT={
+'高远球':[45,200,75,-30,[180,-60],[385,198],1800,'在头顶前上方最高点击球，飞向对方底线'],
+'杀球':[90,200,55,-60,[170,100],[290,198],650,'起跳，击球点靠前，拍面下压'],
+'吊球':[55,200,70,10,[160,40],[232,198],1400,'动作像高远球，触球时减速轻切，落在网前'],
+'发小球':[130,-75,-45,-25,[200,105],[262,198],1300,'小幅前推，球贴网过，落在前发球线附近'],
+'发高远球':[125,-140,-50,80,[220,-80],[385,198],2000,'重心前移，向前上方挥拍到对方底线'],
+'放网':[135,-50,-25,0,[200,115],[222,198],1200,'手指控制拍面，动作小，球贴网下落'],
+'步法':null};
+let cur='高远球',slow=false;
+const stageHTML=()=>`<div class="row">${Object.keys(SHOT).map(k=>`<button data-anim="${k}" aria-pressed="${k===cur}">${k}</button>`).join('')}<button data-slow aria-pressed="${slow}">慢放</button></div><svg id="an" role="img" aria-label="动作演示动画"></svg><p id="cap"></p>`;
+const mix=(a,b,k)=>a+(b-a)*k,clip=v=>Math.max(0,Math.min(1,v));
+const line=(a,b,c,d,w=4,col='#fff')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+const dot=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+function side(t){
+ const [px,a0,a1,a2,c,e,dur]=SHOT[cur],wind=900,T=t%(wind+dur+700);
+ const k=clip((T-250)/(wind-250)),f=clip((T-wind)/350),u=clip((T-wind)/dur);
+ const jump=cur==='杀球'?18*Math.sin(Math.PI*clip((T-500)/800)):0;
+ const ang=(T<wind?mix(a0,a1,k*k):mix(a1,a2,f))*Math.PI/180;
+ const hit=a1*Math.PI/180,j1=cur==='杀球'?18*Math.sin(Math.PI*.5):0;
+ const s=[px+50*Math.cos(hit),135-j1-50*Math.sin(hit)];
+ const sy=135-jump,hx=px+22*Math.cos(ang),hy=sy-22*Math.sin(ang),rx=px+44*Math.cos(ang),ry=sy-44*Math.sin(ang);
+ let bx,by;
+ if(T<wind){const serve=cur.startsWith('发');bx=s[0]+(serve?0:70*(1-T/wind));by=s[1]-(serve?0:45*(1-T/wind))}
+ else{const v=1-(1-u)**1.6,q=(i)=>(1-v)**2*s[i]+2*v*(1-v)*c[i]+v*v*e[i];bx=q(0);by=q(1)}
+ return `<rect width="400" height="220" fill="#12523a"/>${line(0,200,400,200,3)}${line(200,200,200,157,3,'#ffd23f')}
+ <path d="M${s} Q${c} ${e}" fill="none" stroke="#fff" stroke-dasharray="3 5" opacity=".4"/>
+ ${line(px,sy,px,170-jump)}${line(px,170-jump,px-12,199-jump)}${line(px,170-jump,px+13,199-jump)}${dot(px+2,sy-12,9,'#fff')}${line(px,sy,px-15,sy+14)}
+ ${line(px,sy,hx,hy)}${line(hx,hy,rx,ry,2,'#ffd23f')}<ellipse cx="${px+50*Math.cos(ang)}" cy="${sy-50*Math.sin(ang)}" rx="9" ry="6" transform="rotate(${-ang*180/Math.PI} ${px+50*Math.cos(ang)} ${sy-50*Math.sin(ang)})" fill="none" stroke="#ffd23f" stroke-width="2"/>
+ ${dot(bx,by,4,'#ff8a3d')}`;
+}
+const PTS=[['右前场上网',175,45],['左前场上网',175,175],['右侧接杀',110,30],['左侧接杀',110,190],['右后场后退',40,45],['左后场后退',40,175]];
+function feet(t){
+ const i=Math.floor(t/1800)%6,u=t%1800/1800,[n,x,y]=PTS[i];
+ const k=u<.15?0:u<.5?(u-.15)/.35:u<.65?1:1-(u-.65)/.35,hop=u<.15?6*Math.sin(Math.PI*u/.15):0;
+ $('cap').textContent=(u<.15?'启动步：轻跳分腿':u<.65?n:'回到中心')+'（俯视图，右侧是球网）';
+ return `<rect width="400" height="220" fill="#12523a"/><path d="M15 15H215V205H15Z M145 15V205 M15 110H145" fill="none" stroke="#fff" stroke-width="2"/>${line(215,8,215,212,4,'#ffd23f')}
+ ${PTS.map((p,j)=>dot(p[1],p[2],7,j===i?'#ffd23f':'#6fa38f')).join('')}${line(110,110,x,y,1,'#ffd23f')}${dot(mix(110,x,k),mix(110,y,k),12+hop,'#ff8a3d')}`;
+}
+let run=0;
+function play(){
+ const id=++run,el=$('an');let t=0,last=performance.now();
+ el.setAttribute('viewBox',cur==='步法'?'0 0 230 220':'0 0 400 220');
+ if(SHOT[cur])$('cap').textContent=SHOT[cur][7];
+ el.style.maxHeight='320px';
+ const frame=now=>{
+  if(id!==run||!el.isConnected)return;
+  t+=Math.max(0,now-last)*(slow?.35:1);last=now;
+  el.innerHTML=SHOT[cur]?side(t):feet(t);
+  requestAnimationFrame(frame);
+ };
+ requestAnimationFrame(frame);
+}
+const tabs={
+技巧(){page.innerHTML=stageHTML()+Object.entries(skills).map(([g,o])=>`<h2>${g}</h2>`+Object.entries(o).map(([n,t])=>`<details><summary>${n}</summary><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')).join('')+`<h2>练习建议</h2><ul>${drills.map(x=>`<li>${x}</li>`).join('')}</ul>`;play()},
+规则(){page.innerHTML=`<h2>计分制度</h2><p>世界羽联的 3×15 新制从 2027 年 1 月 4 日起实施。各国协会、俱乐部和地方联赛的国内比赛仍可使用 21 分制。</p>
+<table><tr><th></th><th>15 分制（新）</th><th>21 分制</th></tr><tr><td>胜场</td><td>三局两胜</td><td>三局两胜</td></tr><tr><td>加分</td><td>14 平后须领先 2 分</td><td>20 平后须领先 2 分</td></tr><tr><td>封顶</td><td>21 分</td><td>30 分</td></tr><tr><td>局中休息</td><td>8 分</td><td>11 分</td></tr><tr><td>决胜局换边</td><td>8 分</td><td>11 分</td></tr></table>
+<h2>发球与站位</h2><ul><li>每球得分，赢球方发球。</li><li>发球方分数为偶数时在右发球区发球，奇数时在左发球区，发向对角。</li><li>双打只有发球方得分时，两人才交换左右位置。</li><li>正式比赛中，击球瞬间整个球须低于地面以上 1.15 米。</li></ul>
+<h2>常见违例</h2><ul><li>球落在界外或没有过网（压线算界内）</li><li>身体或球拍触网，或过网击球</li><li>同一方连续击球两次</li><li>球碰到身体或衣服</li></ul>
+<h2>场地尺寸</h2><ul><li>长 13.40 米；双打宽 6.10 米，单打宽 5.18 米</li><li>网高：中央 1.524 米，边线处 1.55 米</li><li>前发球线距球网 1.98 米</li><li>单打发球区到底线；双打发球区的后界在底线内 0.76 米</li></ul>`},
+记分(){draw()},
+测验(){qi=0;right=0;quiz()}};
+let max=15,dbl=false,s=[0,0],server=0,log=[];
+const winner=()=>{const cap=max===15?21:30;return [0,1].find(i=>s[i]>=cap||(s[i]>=max&&s[i]-s[1-i]>=2))};
+function draw(){
+ const w=winner(),right=s[server]%2===0,names=['甲方','乙方'];
+ // 左半场为甲方（面向右），右半场为乙方（面向左）
+ const sx=server?250:30,sy=(server?!right:right)?100:20;
+ const rx=server?30:250,ry=sy===20?100:20;
+ page.innerHTML=`<div class="row">${[15,21].map(n=>`<button data-max="${n}" aria-pressed="${max===n}">${n} 分制</button>`).join('')}<button data-dbl aria-pressed="${dbl}">${dbl?'双打':'单打'}</button></div>
+<div class="score">${s.map((v,i)=>`<button data-p="${i}" aria-label="${names[i]}得分">${v}<small>${names[i]}${server===i?'（发球）':''}</small></button>`).join('')}</div>
+<p aria-live="polite"><b>${w!==undefined?names[w]+'赢得本局':names[server]+'在'+(right?'右':'左')+'发球区发球'}</b>。点比分给赢球方加分。</p>
+<svg viewBox="0 0 400 180" role="img" aria-label="场地发球区示意图"><rect width="400" height="180" fill="#17704f"/>
+<rect x="${sx}" y="${sy}" width="120" height="60" fill="#ffd23f"/><rect x="${rx}" y="${ry}" width="120" height="60" fill="#ffd23f" opacity=".4"/>
+<path d="M10 10H390V170H10Z M10 20H390 M10 160H390 M10 90H150 M250 90H390 M150 10V170 M250 10V170 M30 10V170 M370 10V170" fill="none" stroke="#fff" stroke-width="2"/><path d="M200 4V176" stroke="#fff" stroke-width="5" stroke-dasharray="6 3"/>
+<text x="${sx+60}" y="${sy+36}" text-anchor="middle" fill="#12261f">发球</text><text x="${rx+60}" y="${ry+36}" text-anchor="middle" fill="#fff">接发</text></svg>
+<p>${dbl?'双打发球区比单打宽、短一些（图中黄色块仅表示左右区）。':'图中黄色块仅表示左右发球区。'}</p>
+<div class="row"><button data-undo>撤销</button><button data-reset>新的一局</button></div>`;
+}
+page.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.anim||d.slow!==undefined){if(d.anim){cur=d.anim;play()}else slow=!slow;page.querySelectorAll('[data-anim]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.anim===cur));page.querySelector('[data-slow]').setAttribute('aria-pressed',slow);return}
+ if(d.a!==undefined)return answer(+d.a);
+ if(d.next!==undefined){qi++;return quiz()}
+ if(d.again!==undefined)return tabs.测验();
+ if(d.p!==undefined){if(winner()!==undefined)return;log.push([...s,server]);server=+d.p;s[server]++}
+ else if(d.undo!==undefined){const l=log.pop();if(l){s=[l[0],l[1]];server=l[2]}}
+ else if(d.max||d.reset!==undefined){if(d.max)max=+d.max;s=[0,0];server=0;log=[]}
+ else if(d.dbl!==undefined)dbl=!dbl;
+ else return;
+ draw();
+};
+// [题目, 选项, 正确序号, 解释]
+const Q=[
+['2027 年新制下，一局打到多少分？',['11 分','15 分','21 分'],1,'新制为三局两胜，每局 15 分。'],
+['15 分制下打到 20 平，接下来怎样？',['须领先 2 分','下一分决胜','重赛本局'],1,'封顶 21 分。'],
+['发球方得分为 7，应在哪边发球？',['右发球区','左发球区','任意一边'],1,'奇数分在左侧发球。'],
+['球落在界线上算什么？',['界内','界外','重发'],0,'压线算界内。'],
+['网中央的高度是多少？',['1.55 米','1.524 米','1.15 米'],1,'边线处 1.55 米，中央 1.524 米。'],
+['高远球的理想击球点在哪？',['头顶前上方最高点','身体后方','腰部高度'],0,'高点、靠前，才能充分发力。']];
+let qi=0,right=0;
+function quiz(){
+ if(qi>=Q.length){page.innerHTML=`<h2>答对 ${right} / ${Q.length} 题</h2><button data-again>再测一次</button>`;return}
+ const [q,o]=Q[qi];
+ page.innerHTML=`<h2>${qi+1}. ${q}</h2>${o.map((x,i)=>`<button class="opt" data-a="${i}">${x}</button>`).join('')}<div id="fb" aria-live="polite"></div>`;
+}
+function answer(i){
+ const [,,c,why]=Q[qi];if(i===c)right++;
+ page.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===c)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ $('fb').innerHTML=`<p>${i===c?'答对了。':'答错了。'}${why}</p><button data-next>下一题</button>`;
+}
+Object.keys(tabs).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$('nav').children].forEach(x=>x.setAttribute('aria-pressed',x===b));tabs[k]()};$('nav').appendChild(b)});
+tabs.技巧();
+</script>
+</template>
+<template id="cubetpl">
+<style>
+:root{color-scheme:light;--bg:#f6f7f4;--fg:#14202e;--line:#dfe2dc;--btn:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131619;--fg:#e6edf5;--line:#2a2f34;--btn:#1b1f23}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131619;--fg:#e6edf5;--line:#2a2f34;--btn:#1b1f23}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;user-select:none;-webkit-user-select:none}
+header{width:100%;max-width:460px;display:flex;justify-content:space-between;align-items:baseline}
+#time{font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+#info{text-align:right;font-size:.85rem}
+#stage{flex:1;min-height:300px;width:100%;display:flex;align-items:center;justify-content:center;touch-action:none;perspective:900px;cursor:grab}
+#cube,.c{position:relative;width:0;height:0;transform-style:preserve-3d}
+.c{position:absolute}
+.f{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);background:#0c0f13;padding:3px;backface-visibility:hidden}
+.f i{display:block;height:100%;border-radius:18%}
+#msg{min-height:1.5em;font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:460px}
+button{font:inherit;color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:8px;min-width:46px;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+</style>
+<header><div id="time">0.00</div><div id="info">步数 <b id="moves">0</b><br>最佳 <b id="best">暂无</b></div></header>
+<div id="stage"><div id="cube"></div></div>
+<div id="msg" aria-live="polite">在色块上滑动来转动，拖空白处换视角</div>
+<div class="row" id="faces"><button id="prime" aria-pressed="false">反向 ′</button></div>
+<div class="row"><button id="scramble">打乱</button><button id="undo">撤销</button><button id="reset">复原</button></div>
+<script>
+const $=id=>document.getElementById(id),stage=$('stage'),cube=$('cube');
+const S=Math.min(72,(innerWidth-40)/5.4);
+document.documentElement.style.setProperty('--s',S+'px');
+// CSS 坐标系：x 向右，y 向下，z 朝向观察者
+const FACES=[
+ {n:[1,0,0],t:'rotateY(90deg)',c:'#d7263d'},{n:[-1,0,0],t:'rotateY(-90deg)',c:'#f5811f'},
+ {n:[0,-1,0],t:'rotateX(90deg)',c:'#fafafa'},{n:[0,1,0],t:'rotateX(-90deg)',c:'#ffd21f'},
+ {n:[0,0,1],t:'',c:'#139e5b'},{n:[0,0,-1],t:'rotateY(180deg)',c:'#1565d8'}];
+const rot=([x,y,z],a,s)=>a==0?[x,-s*z,s*y]:a==1?[s*z,y,-s*x]:[-s*y,s*x,z];
+const mat=c=>`matrix3d(${c.m[0]},0,${c.m[1]},0,${c.m[2]},0,${c.p.map(v=>v*S)},1)`;
+let cubies=[],queue=[],busy=false,history=[],moves=0,start=0,ready=false,best=0,view=[-28,-35];
+async function sync(t){const b=await parent.cubeSync(t);if(b&&(!best||b<best)){best=b;showBest()}}
+
+function build(){
+ cube.innerHTML='';cubies=[];
+ for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){
+  const c={p:[x,y,z],m:[[1,0,0],[0,1,0],[0,0,1]],el:document.createElement('div'),st:[]};
+  c.el.className='c';
+  FACES.forEach(f=>{
+   const d=document.createElement('div');d.className='f';
+   d.style.transform=`${f.t} translateZ(${S/2}px)`;
+   if(f.n.some((v,i)=>v&&v===c.p[i])){
+    const k=document.createElement('i');k.style.background=f.c;d.appendChild(k);
+    c.st.push(f);d.cubie=c;d.face=f;
+   }
+   c.el.appendChild(d);
+  });
+  draw(c);cube.appendChild(c.el);cubies.push(c);
+ }
+}
+// matrix3d 按列排列：三个基向量 + 平移
+function draw(c,extra=''){const [a,b,d]=c.m;c.el.style.transform=`${extra} matrix3d(${a},0,${b},0,${d},0,${c.p.map(v=>v*S)},1)`}
+const worldN=(c,n)=>[0,1,2].map(i=>c.m[0][i]*n[0]+c.m[1][i]*n[1]+c.m[2][i]*n[2]);
+function solved(){
+ const seen={};
+ return cubies.every(c=>c.st.every(f=>{const k=worldN(c,f.n)+'';return(seen[k]??=f.c)===f.c}));
+}
+function move(axis,layer,s,opt={}){queue.push({axis,layer,s,...opt});next()}
+function next(){
+ if(busy||!queue.length)return;
+ busy=true;
+ const q=queue.shift(),set=cubies.filter(c=>c.p[q.axis]===q.layer),t0=performance.now(),dur=q.fast?45:160;
+ const frame=now=>{
+  const k=Math.min(1,(now-t0)/dur);
+  if(k<1){set.forEach(c=>draw(c,`rotate${'XYZ'[q.axis]}(${90*q.s*k}deg)`));return requestAnimationFrame(frame)}
+  set.forEach(c=>{c.p=rot(c.p,q.axis,q.s);c.m=c.m.map(v=>rot(v,q.axis,q.s));draw(c)});
+  if(!q.fast){
+   if(q.undo)moves++;else{history.push(q);moves++}
+   $('moves').textContent=moves;
+   if(ready){
+    start||=performance.now();
+    if(solved())win();
+   }
+  }
+  busy=false;next();
+ };
+ requestAnimationFrame(frame);
+}
+function win(){
+ const t=(performance.now()-start)/1000;ready=false;start=0;$('time').textContent=t.toFixed(2);
+ const record=!best||t<best;
+ if(record){best=t;showBest();sync(t)}
+ $('msg').textContent=`还原成功！用时 ${t.toFixed(2)} 秒，${moves} 步${record?'，新纪录':''}`;
+}
+const showBest=()=>{if(best)$('best').textContent=best.toFixed(2)+' 秒'};
+function clear(text){history=[];moves=0;start=0;ready=false;$('moves').textContent=0;$('time').textContent='0.00';$('msg').textContent=text}
+const idle=()=>!busy&&!queue.length;
+
+$('scramble').onclick=()=>{
+ if(!idle())return;
+ clear('已打乱，第一步开始计时');
+ let last=-1;
+ for(let i=0;i<22;i++){
+  let a;do a=Math.random()*3|0;while(a===last);last=a;
+  move(a,Math.random()<.5?-1:1,Math.random()<.5?-1:1,{fast:true});
+ }
+ ready=true;
+};
+$('reset').onclick=()=>{if(!idle())return;build();clear('已复原')};
+$('undo').onclick=()=>{if(!idle())return;const h=history.pop();if(h)move(h.axis,h.layer,-h.s,{undo:true})};
+
+// 面按钮：从该面正对着看，默认顺时针
+const KEYS={U:[1,-1],D:[1,1],L:[0,-1],R:[0,1],F:[2,1],B:[2,-1]};
+let prime=false;
+const turn=(k,inv)=>{const [a,l]=KEYS[k];move(a,l,inv?-l:l)};
+Object.keys(KEYS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>turn(k,prime);$('faces').insertBefore(b,$('prime'))});
+$('prime').onclick=e=>{prime=!prime;e.target.setAttribute('aria-pressed',prime)};
+addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(KEYS[k]&&!e.ctrlKey&&!e.metaKey)turn(k,e.shiftKey)});
+
+// 把三维方向投影到屏幕（先绕 Y 再绕 X）
+const project=v=>{const [x,y]=view.map(d=>d*Math.PI/180),cz=-Math.sin(y)*v[0]+Math.cos(y)*v[2];
+ return[Math.cos(y)*v[0]+Math.sin(y)*v[2],Math.cos(x)*v[1]-Math.sin(x)*cz]};
+const look=()=>cube.style.transform=`rotateX(${view[0]}deg) rotateY(${view[1]}deg)`;
+let drag=null;
+stage.onpointerdown=e=>{
+ const f=e.target.closest('.f');
+ drag={x:e.clientX,y:e.clientY,hit:f&&f.cubie?f:null};
+ stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+ if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.hit){
+  view=[Math.max(-90,Math.min(90,view[0]-dy*.5)),view[1]+dx*.5];
+  drag.x=e.clientX;drag.y=e.clientY;return look();
+ }
+ if(Math.hypot(dx,dy)<14||!idle())return;
+ const c=drag.hit.cubie,n=worldN(c,drag.hit.face.n);let pick,top=0;
+ for(let i=0;i<3;i++){
+  if(n[i])continue;
+  const t=[0,0,0];t[i]=1;
+  const [px,py]=project(t),len=Math.hypot(px,py)||1,d=(dx*px+dy*py)/len;
+  if(Math.abs(d)>Math.abs(top)){top=d;pick=t}
+ }
+ if(pick){
+  const t=pick.map(v=>v*Math.sign(top));
+  const a=[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]];
+  const axis=a.findIndex(v=>v);
+  move(axis,c.p[axis],a[axis]);
+ }
+ drag=null;
+};
+stage.onpointerup=stage.onpointercancel=()=>drag=null;
+setInterval(()=>{if(start)$('time').textContent=((performance.now()-start)/1000).toFixed(2)},50);
+build();look();sync();
+</script>
+</template>
+<script>
+const ST = ["计划", "执行", "复盘", "迭代"];
+const COL = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)"];
+const TABS = [["today", "今日"], ["notes", "备忘"], ["jzfd", "JZFD 循环"], ["rec", "回顾"]];
+const TPL = {
+  "空白": {},
+  "学习": { goal: "掌握一个具体的知识或技能", metric: "能独立完成一个小练习", steps: "列出学习清单\n每天学习 30 分钟\n做一次自测" },
+  "健身": { goal: "养成每周运动的节奏", metric: "每周运动 3 次，持续 4 周", steps: "定好每周运动的时间\n准备好装备\n每次运动后打卡" },
+  "项目": { goal: "按期交付一个小项目", metric: "达到可演示的状态", steps: "拆分任务并排优先级\n完成核心部分\n自测并修复问题" },
+  "习惯": { goal: "把一个小习惯坚持下来", metric: "连续做 21 天", steps: "定下固定的触发时间\n把动作缩到 5 分钟内\n每天记录一次" }
+};
+let tok = "", user = "", mode = "login", me = null, db = norm(), tab = "today", openId = null, flt = "act", timer, dirty = false, ver = 0, base = null, chain = Promise.resolve();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = ts => new Date(ts).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+const AH = () => ({ Authorization: "Bearer " + tok });
+async function post(path, o) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "请求失败");
+  return d;
+}
+function clearAuth() { try { localStorage.removeItem("memo_tok"); localStorage.removeItem("memo_user"); localStorage.removeItem("memo_key"); } catch {} }
+const lines = t => String(t || "").split("\n").map(s => s.trim()).filter(Boolean);
+const dd = d => Math.round((new Date(d + "T00:00:00") - new Date(new Date().toDateString())) / 864e5);
+const getC = id => db.cycles.find(x => x.id === Number(id));
+function norm(d) {
+  const o = Array.isArray(d) ? { notes: d } : (d || {});
+  o.v = 3; o.notes = o.notes || []; o.dlog = o.dlog || [];
+  o.cycles = (o.cycles || []).map(c => Object.assign({ pri: "中", tag: "", carry: true, logs: [], history: [], steps: [] }, c));
+  return o;
+}
+
+/* ---------- 保存（停止操作 1 秒后合并成一次写入） ---------- */
+function setStat(t) { $("#stat").textContent = t; }
+function touch() { dirty = true; setStat("待保存…"); clearTimeout(timer); timer = setTimeout(() => flush(), 1000); }
+// 保存和拉取排队执行，避免自己和自己冲突
+const queue = fn => chain = chain.then(fn).catch(() => {});
+const flush = keep => queue(() => save(keep));
+const copy = o => JSON.parse(JSON.stringify(o));
+async function fetchNotes() {
+  const r = await fetch("/api/notes", { headers: AH() });
+  if (r.status === 401) { clearAuth(); location.reload(); }
+  if (!r.ok) throw new Error("加载失败");
+  return { v: Number(r.headers.get("X-Version")), data: norm(await r.json()) };
+}
+// 三方合并：只有一边改过就取改过的；两边都改了同一条，保留云端版本，本机版本另存为副本
+function mergeList(b, m, t) {
+  const map = a => new Map(a.map(x => [x.id, x])), B = map(b), M = map(m), T = map(t), s = JSON.stringify, out = [];
+  let n = Date.now();
+  for (const id of new Set([...m.filter(x => !T.has(x.id)), ...t].map(x => x.id))) {
+    const o = B.get(id), x = M.get(id), y = T.get(id);
+    if (s(x) === s(o)) { if (y) out.push(y); }
+    else if (s(y) === s(o) || s(x) === s(y)) { if (x) out.push(x); }
+    else if (x && y) {
+      const c = copy(x); c.id = n++;
+      if (c.title !== undefined) c.title += "（冲突副本）"; else c.t += "（冲突副本）";
+      out.push(y, c);
+    } else out.push(x || y);
+  }
+  return out;
+}
+async function save(keep) {
+  if (!dirty) return;
+  dirty = false; clearTimeout(timer); setStat("保存中…");
+  let merged = false;
+  try {
+    for (let i = 0; i < 3; i++) {
+      const sent = JSON.stringify(db);
+      const r = await fetch("/api/notes", { method: "PUT", headers: Object.assign({ "X-Base-Version": ver }, AH()), body: sent, keepalive: !!keep && sent.length < 20000 });
+      if (r.status === 401) { clearAuth(); alert("登录已过期，请重新登录"); location.reload(); return; }
+      if (r.status === 403) return setStat("没有备忘录权限，未保存");
+      if (r.ok) { ver = (await r.json()).v; base = JSON.parse(sent); return setStat(merged ? "已合并其他设备的修改" : "已保存"); }
+      if (r.status !== 409) break;
+      const d = await fetchNotes(), theirs = copy(d.data);
+      db.notes = mergeList(base.notes, db.notes, d.data.notes);
+      db.cycles = mergeList(base.cycles, db.cycles, d.data.cycles);
+      db.dlog = d.data.dlog.concat(db.dlog.filter(x => !base.dlog.includes(x))).slice(-500);
+      ver = d.v; base = theirs; merged = true; render();
+    }
+    dirty = true; setStat("保存失败，请重试");
+  } catch { dirty = true; setStat("保存失败，请检查网络"); }
+}
+// 回到页面时拉取最新数据
+async function pull() {
+  if (dirty || !me || !me.perm.memo) return;
+  const d = await fetchNotes();
+  if (!dirty && d.v !== ver) { ver = d.v; db = d.data; base = copy(db); render(); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return void flush(true);
+  queue(pull);
+});
+
+/* ---------- 登录与加载 ---------- */
+async function loadData() {
+  const m = await fetch("/api/me", { headers: AH() });
+  if (m.status === 401) { clearAuth(); return false; }
+  if (!m.ok) throw new Error("加载失败");
+  showMe(await m.json());
+  db = norm(); ver = 0;
+  if (me.perm.memo) { const d = await fetchNotes(); db = d.data; ver = d.v; }
+  base = copy(db);
+  $("#who").textContent = user;
+  $("#login").hidden = true; $("#app").hidden = false; render(); route();
+  return true;
+}
+function showMe(d) {
+  me = d;
+  $("#nomail").hidden = !!me.email;
+  $("#mcur").textContent = me.email ? "当前绑定：" + me.email : "尚未绑定邮箱";
+  $("#i-memo").hidden = !me.perm.memo;
+  $("#i-music").hidden = !me.perm.music;
+  $("#i-cube").hidden = !me.perm.cube;
+  $("#i-bad").hidden = !me.perm.bad;
+  $("#i-admin").hidden = !me.admin;
+  $('[data-m="add"]').hidden = !me.perm.upload;
+}
+async function authed(path, o) {
+  const r = await fetch(path, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, AH()), body: JSON.stringify(o) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401) { clearAuth(); alert("登录已过期，请重新登录"); location.reload(); throw new Error("expired"); }
+  if (!r.ok) throw new Error(d.error || "请求失败");
+  return d;
+}
+function saveTok(t) { tok = t; try { localStorage.setItem("memo_tok", t); } catch {} }
+async function loadMe() {
+  const r = await fetch("/api/me", { headers: AH() });
+  if (r.ok) showMe(await r.json());
+}
+function cooldown(btn, sec) {
+  btn.disabled = true; const t0 = btn.dataset.t || btn.textContent; btn.dataset.t = t0;
+  const iv = setInterval(() => { if (--sec <= 0) { clearInterval(iv); btn.disabled = false; btn.textContent = t0; } else btn.textContent = sec + " 秒后重发"; }, 1000);
+  btn.textContent = sec + " 秒后重发";
+}
+function setMode(m) {
+  mode = m;
+  const reg = m === "reg", rst = m === "reset";
+  $("#f-usr").hidden = rst; $("#f-mail").hidden = m === "login"; $("#f-code").hidden = m === "login"; $("#legbox").hidden = !reg;
+  $("#plbl").textContent = rst ? "新密码" : "密码";
+  $("#pwd").autocomplete = m === "login" ? "current-password" : "new-password";
+  $("#lbtn").textContent = reg ? "提交注册申请" : rst ? "重置密码" : "登录";
+  $("#mbtn").textContent = m === "login" ? "没有账号？注册" : "已有账号？登录";
+  $("#fbtn").hidden = m !== "login";
+  $("#lhint").textContent = rst ? "输入注册邮箱，收到验证码后设置新密码。" : reg ? "注册需要验证邮箱，并经管理员同意后才能登录。" : "登录后，数据跟着账号走，换设备也能同步。";
+}
+async function auth() {
+  const u = $("#usr").value.trim(), p = $("#pwd").value, email = $("#mail").value.trim(), code = $("#code").value.trim();
+  try {
+    if (mode === "reset") {
+      if (!email || !code || !p) return alert("请填写邮箱、验证码和新密码");
+      if (p.length < 6) return alert("新密码至少 6 位");
+      await post("/api/reset", { email, code, nw: p });
+      alert("密码已重置，请用新密码登录");
+      $("#pwd").value = ""; $("#code").value = ""; setMode("login"); return;
+    }
+    if (!u || !p) return alert("请填写账号和密码");
+    if (mode === "reg" && (!email || !code)) return alert("请填写邮箱，并输入收到的验证码");
+    const d = await post(mode === "reg" ? "/api/register" : "/api/login", mode === "reg" ? { u, p, email, code, legacy: $("#leg").value.trim() } : { u, p });
+    if (d.pending) {
+      $("#pwd").value = ""; $("#code").value = ""; $("#leg").value = ""; setMode("login");
+      return alert("申请已提交。管理员同意后，你就可以用这个账号登录了。");
+    }
+    tok = d.token; user = d.u;
+    try { localStorage.setItem("memo_tok", tok); localStorage.setItem("memo_user", user); localStorage.removeItem("memo_key"); } catch {}
+    $("#pwd").value = ""; $("#code").value = "";
+    await loadData();
+  } catch (e) { alert(e.message); }
+}
+async function sendCode() {
+  const email = $("#mail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return alert("请先填写正确的邮箱");
+  const btn = $("#cbtn");
+  try {
+    await post("/api/code", { email, purpose: mode === "reset" ? "reset" : "register" });
+    cooldown(btn, 60);
+    alert(mode === "reset" ? "如果该邮箱已注册，验证码已发送，请查收（注意垃圾邮件箱）。" : "验证码已发送，请查收邮件（注意垃圾邮件箱）。");
+  } catch (e) { alert(e.message); }
+}
+async function doPw() {
+  const old = $("#op").value, nw = $("#np").value;
+  if (!old || !nw) return alert("请填写当前密码和新密码");
+  if (nw.length < 6) return alert("新密码至少 6 位");
+  try {
+    await flush();
+    const d = await authed("/api/passwd", { old, nw });
+    saveTok(d.token); $("#op").value = ""; $("#np").value = "";
+    alert("密码已修改，其他设备已退出登录");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function sendBind() {
+  const email = $("#nm").value.trim();
+  if (!email) return alert("请填写新邮箱");
+  try { await authed("/api/email/code", { email }); cooldown($("#nbtn"), 60); alert("验证码已发送到新邮箱，请查收。"); }
+  catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function doUnbind() {
+  if (!me || !me.email) return alert("当前没有绑定邮箱");
+  const p = $("#mp").value;
+  if (!p) return alert("请在下方“当前密码”框里填写密码后再解绑");
+  if (!confirm("解绑后，忘记密码时将无法通过邮箱找回账号。确定解绑？")) return;
+  try {
+    await authed("/api/email/unbind", { p });
+    $("#mp").value = "";
+    await loadMe(); alert("邮箱已解绑");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+async function doBind() {
+  const email = $("#nm").value.trim(), code = $("#nc").value.trim(), p = $("#mp").value;
+  if (!email || !code || !p) return alert("请填写新邮箱、验证码和当前密码");
+  try {
+    await authed("/api/email/bind", { email, code, p });
+    $("#nm").value = ""; $("#nc").value = ""; $("#mp").value = "";
+    await loadMe(); alert("邮箱已绑定");
+  } catch (e) { if (e.message !== "expired") alert(e.message); }
+}
+(async () => {
+  try { tok = localStorage.getItem("memo_tok") || ""; user = localStorage.getItem("memo_user") || ""; } catch {}
+  if (tok) { try { await loadData(); } catch { setTimeout(() => location.reload(), 3000); } }
+})();
+
+/* ---------- 渲染 ---------- */
+function render() {
+  $("#tabs").innerHTML = TABS.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${tab === k ? "on" : ""}">${n}</button>`).join("");
+  $("#view").innerHTML = { today: todayHTML, notes: notesHTML, jzfd: jzfdHTML, rec: recHTML }[tab]();
+}
+const sec = (t, b) => `<h3>${t}</h3>${b}`;
+function dueTag(c) {
+  if (!c.plan.due || c.archived) return "";
+  const d = dd(c.plan.due);
+  return `<span class="tag ${d < 0 ? "late" : ""}">${d < 0 ? "已逾期 " + -d + " 天" : d === 0 ? "今天截止" : "还剩 " + d + " 天"}</span>`;
+}
+
+/* 今日 */
+function todayHTML() {
+  const act = db.cycles.filter(c => !c.archived);
+  const urgent = act.filter(c => c.plan.due && dd(c.plan.due) <= 3 && c.stage < 2).sort((a, b) => dd(a.plan.due) - dd(b.plan.due));
+  const todo = [];
+  act.filter(c => c.stage === 1).forEach(c => c.steps.forEach((s, i) => { if (!s.done) todo.push({ c, s, i }); }));
+  const wait = act.filter(c => c.stage >= 2);
+  const wk = db.dlog.filter(t => t > Date.now() - 7 * 864e5).length;
+  const open = db.notes.filter(n => !n.done).length;
+  const cyRow = c => `<div class="note" data-a="open2" data-id="${c.id}" style="cursor:pointer"><span><b>${esc(c.title)}</b> <span class="rd">${ST[c.stage]}阶段</span></span>${dueTag(c)}</div>`;
+  let h = `<div class="msg">近 7 天完成 <b>${wk}</b> 个步骤，进行中的循环 <b>${act.length}</b> 个，未办备忘 <b>${open}</b> 条。</div>`;
+  if (urgent.length) h += sec("即将截止", urgent.map(cyRow).join(""));
+  if (todo.length) h += sec("现在可以做的步骤", todo.slice(0, 8).map(x => `<div class="note"><input type="checkbox" data-a="sdone" data-id="${x.c.id}" data-i="${x.i}"><span>${esc(x.s.t)} <span class="rd">${esc(x.c.title)}</span></span></div>`).join(""));
+  if (wait.length) h += sec("等你复盘或迭代", wait.map(cyRow).join(""));
+  if (!urgent.length && !todo.length && !wait.length) h += `<div class="empty">今天没有待推进的事。去 JZFD 循环里新建一件要做的事吧。</div>`;
+  return h;
+}
+
+/* 备忘 */
+function notesHTML() {
+  const list = db.notes.map(n => `<li class="note">
+    <input type="checkbox" data-a="ntoggle" data-id="${n.id}" ${n.done ? "checked" : ""}>
+    <span class="${n.done ? "done" : ""}">${esc(n.t)}</span>
+    <button class="link" data-a="n2c" data-id="${n.id}">转循环</button>
+    <button class="link" data-a="nedit" data-id="${n.id}">改</button>
+    <button class="link" data-a="ndel" data-id="${n.id}">删</button></li>`).join("");
+  return `<div class="row"><input type="text" id="ntext" placeholder="写点什么"><button class="pri" data-a="nadd">添加</button></div>
+    ${list ? `<ul>${list}</ul>` : `<div class="empty">还没有备忘，写下第一条吧。</div>`}`;
+}
+
+/* JZFD */
+function jzfdHTML() {
+  const L = db.cycles.filter(c => flt === "all" || (flt === "fin") === !!c.archived);
+  const list = L.map(cycleHTML).join("");
+  return `<p style="color:var(--mut);font-size:.9rem;margin-top:0">把一件事按 计划、执行、复盘、迭代 走一圈，再带着收获开启下一轮。</p>
+    <div class="row"><input type="text" id="ctitle" placeholder="这一圈要推进什么事？"><select id="ctpl" aria-label="模板">${Object.keys(TPL).map(k => `<option>${k}</option>`).join("")}</select><button class="pri" data-a="cadd">新建</button></div>
+    <div class="flt">${[["act", "进行中"], ["fin", "已完成"], ["all", "全部"]].map(([k, n]) => `<button data-a="flt" data-v="${k}" class="${flt === k ? "on" : ""}">${n}</button>`).join("")}</div>
+    ${list || `<div class="empty">这里还没有循环。给想推进的事起个名字，选个模板，开始第一轮计划。</div>`}`;
+}
+function cycleHTML(c) {
+  const open = c.id === openId, fin = c.archived;
+  const nd = c.steps.filter(s => s.done).length, nt = c.steps.length;
+  const s = COL[c.stage];
+  const loop = `<div class="loop" style="--s:${s}">${ST.map((_, i) => `<i class="${i < c.stage || fin ? "p" : i === c.stage ? "c" : ""}"></i>`).join("")}</div>
+    <div class="sn">${ST.map((n, i) => `<span class="${i === c.stage && !fin ? "c" : ""}">${n}</span>`).join("")}</div>`;
+  return `<div class="cy"><div class="cy-h" data-a="copen" data-id="${c.id}">
+    <div class="cy-t"><b>${esc(c.title)}</b>${c.pri === "高" ? `<span class="tag late">高优先</span>` : ""}${c.tag ? `<span class="tag">${esc(c.tag)}</span>` : ""}${dueTag(c)}${fin ? `<span class="tag">已完成</span>` : `<span class="rd">第 ${c.round} 轮</span>`}</div>${loop}</div>
+    ${open ? `<div class="cy-b">${fin ? finHTML(c) : stageHTML(c, nd, nt)}${histHTML(c)}</div>` : ""}</div>`;
+}
+function stageHTML(c, nd, nt) {
+  const id = c.id;
+  if (c.stage === 0) return `
+    <label>目标</label><textarea rows="2" data-f="plan.goal" data-id="${id}">${esc(c.plan.goal)}</textarea>
+    <label>成功标准（怎样算做到了）</label><textarea rows="2" data-f="plan.metric" data-id="${id}">${esc(c.plan.metric)}</textarea>
+    <div class="two"><div><label>截止日期</label><input type="date" data-f="plan.due" data-id="${id}" value="${esc(c.plan.due)}"></div>
+    <div><label>优先级</label><select data-f="pri" data-id="${id}">${["高", "中", "低"].map(p => `<option ${c.pri === p ? "selected" : ""}>${p}</option>`).join("")}</select></div></div>
+    <label>分类标签（可选）</label><input type="text" data-f="tag" data-id="${id}" value="${esc(c.tag)}" placeholder="如：工作、学习、生活">
+    <label>行动步骤（每行一条）</label><textarea rows="4" data-f="plan.stepsText" data-id="${id}">${esc(c.plan.stepsText)}</textarea>
+    <div class="acts"><button class="link" data-a="cdel" data-id="${id}">删除</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">开始执行</button></div>`;
+  if (c.stage === 1) {
+    const steps = c.steps.map((x, i) => `<li class="note"><input type="checkbox" data-a="sdone" data-id="${id}" data-i="${i}" ${x.done ? "checked" : ""}><span class="${x.done ? "done" : ""}">${esc(x.t)}</span></li>`).join("");
+    const logs = c.logs.slice().reverse().map(l => `<div class="log"><small>${fmt(l.ts)}</small>${esc(l.t)}</div>`).join("");
+    return `${c.plan.goal ? `<label>目标</label><div>${esc(c.plan.goal)}</div>` : ""}
+      <label>步骤进度 ${nd}/${nt}</label><div class="bar"><div style="width:${nt ? nd / nt * 100 : 0}%"></div></div>
+      <ul>${steps || `<div class="empty">没有步骤，可以回计划补充。</div>`}</ul>
+      <label>记录进展</label><div class="row"><input type="text" id="log-${id}" placeholder="今天做了什么、遇到什么"><button data-a="ladd" data-id="${id}">记录</button></div>${logs}
+      <div class="acts"><button data-a="back" data-id="${id}">回到计划</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">进入复盘</button></div>`;
+  }
+  if (c.stage === 2) {
+    const days = c.startTs ? Math.max(1, Math.round((Date.now() - c.startTs) / 864e5)) : 0;
+    return `
+    <div class="msg">完成 ${nd}/${nt} 个步骤（${nt ? Math.round(nd / nt * 100) : 0}%）${days ? "，本轮用时 " + days + " 天" : ""}${c.plan.metric ? "<br>成功标准：" + esc(c.plan.metric) : ""}</div>
+    <label>做得好的（保持）</label><textarea rows="3" data-f="review.good" data-id="${id}">${esc(c.review.good)}</textarea>
+    <label>问题与原因（改进）</label><textarea rows="3" data-f="review.bad" data-id="${id}">${esc(c.review.bad)}</textarea>
+    <label>收获与教训</label><textarea rows="3" data-f="review.lesson" data-id="${id}">${esc(c.review.lesson)}</textarea>
+    <label>完成度自评</label><select data-f="review.score" data-id="${id}">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${String(c.review.score) === String(n) ? "selected" : ""}>${n} 分</option>`).join("")}</select>
+    <div class="acts"><button data-a="back" data-id="${id}">回到执行</button><span class="sp"></span><button class="pri" data-a="go" data-id="${id}">进入迭代</button></div>`;
+  }
+  const left = c.steps.filter(s => !s.done).length;
+  return `
+    <label>复盘小结：${esc(c.review.lesson || "（未填写）")}</label>
+    ${c.review.bad ? `<label>要改进：${esc(c.review.bad)}</label>` : ""}
+    <label>下一轮的改进行动（每行一条，会成为下一轮的计划步骤）</label><textarea rows="4" data-f="next" data-id="${id}">${esc(c.next)}</textarea>
+    <div class="note"><input type="checkbox" data-a="carry" data-id="${id}" ${c.carry ? "checked" : ""}><span>把本轮未完成的 ${left} 个步骤一并带入下一轮</span></div>
+    <div class="acts"><button data-a="back" data-id="${id}">回到复盘</button><span class="sp"></span><button data-a="finish" data-id="${id}">结束这件事</button><button class="pri" data-a="next" data-id="${id}">开启第 ${c.round + 1} 轮</button></div>`;
+}
+function finHTML(c) {
+  return `<label>最终目标</label><div>${esc(c.plan.goal || "未填写")}</div><div class="acts"><button class="link" data-a="cdel" data-id="${c.id}">删除</button><span class="sp"></span><button data-a="reopen" data-id="${c.id}">重新打开</button></div>`;
+}
+function histHTML(c) {
+  if (!c.history.length) return "";
+  return `<div class="hist"><b>往期轮次</b>${c.history.slice().reverse().map(h => `<div>第 ${h.round} 轮，${fmt(h.ts)}，完成 ${h.done}/${h.total}，自评 ${h.score} 分${h.lesson ? "<br>教训：" + esc(h.lesson) : ""}</div>`).join("")}</div>`;
+}
+
+/* 回顾 */
+function allLessons() {
+  const r = [];
+  db.cycles.forEach(c => {
+    c.history.forEach(h => h.lesson && r.push({ t: c.title, r: h.round, l: h.lesson, ts: h.ts }));
+    if (c.stage >= 2 && c.review.lesson) r.push({ t: c.title, r: c.round, l: c.review.lesson, ts: Date.now() });
+  });
+  return r.sort((a, b) => b.ts - a.ts);
+}
+function lessonsHTML(q) {
+  const L = allLessons().filter(x => !q || (x.t + x.l).toLowerCase().includes(q.toLowerCase()));
+  return L.map(x => `<div class="les">${esc(x.l)}<small>${esc(x.t)} · 第 ${x.r} 轮</small></div>`).join("") || `<div class="empty">${q ? "没有匹配的经验。" : "复盘时写下的教训会汇总在这里。"}</div>`;
+}
+function recHTML() {
+  const hs = [];
+  db.cycles.forEach(c => c.history.forEach(h => hs.push(Object.assign({ t: c.title }, h))));
+  hs.sort((a, b) => a.ts - b.ts);
+  const avg = hs.length ? (hs.reduce((s, h) => s + Number(h.score), 0) / hs.length).toFixed(1) : "-";
+  const rate = hs.length ? Math.round(hs.reduce((s, h) => s + (h.total ? h.done / h.total : 0), 0) / hs.length * 100) + "%" : "-";
+  const bars = hs.slice(-12).map(h => `<i style="height:${Number(h.score) * 20}%" title="${esc(h.t)} 第${h.round}轮 ${h.score}分"></i>`).join("");
+  return `<div class="kpi">
+      <div><b>${db.cycles.length}</b><small>循环总数</small></div>
+      <div><b>${hs.length}</b><small>已复盘轮次</small></div>
+      <div><b>${avg}</b><small>平均自评</small></div>
+      <div><b>${rate}</b><small>平均完成率</small></div></div>
+    ${hs.length ? sec("近 12 轮自评走势", `<div class="trend">${bars}</div>`) : ""}
+    ${sec("经验库", `<input type="text" id="q" placeholder="搜索教训或事项名称"><div id="les">${lessonsHTML("")}</div>`)}
+    ${sec("备份", `<div class="acts" style="margin-top:0"><button data-a="export">导出数据</button><button data-a="import">导入数据</button><input type="file" id="imp" accept=".json" hidden></div>`)}`;
+}
+
+/* ---------- 操作 ---------- */
+const newCycle = t => ({ id: Date.now(), title: t, round: 1, stage: 0, archived: false, pri: "中", tag: "", carry: true, startTs: Date.now(),
+  plan: { goal: "", metric: "", due: "", stepsText: "" }, steps: [], logs: [],
+  review: { good: "", bad: "", lesson: "", score: "3" }, next: "", history: [] });
+
+function go(c) {
+  if (c.stage === 0) {
+    const ls = lines(c.plan.stepsText);
+    if (!c.plan.goal.trim() && !ls.length) return alert("先写下目标或至少一个步骤");
+    const old = new Map(c.steps.map(s => [s.t, s.done]));
+    c.steps = ls.map(t => ({ t, done: old.get(t) || false }));
+  }
+  c.stage++;
+}
+function nextRound(c) {
+  const d = c.steps.filter(s => s.done).length;
+  c.history.push({ round: c.round, ts: Date.now(), done: d, total: c.steps.length, score: c.review.score, lesson: c.review.lesson, goal: c.plan.goal });
+  const left = c.carry ? c.steps.filter(s => !s.done).map(s => s.t) : [];
+  c.round++; c.stage = 0; c.startTs = Date.now();
+  c.plan.stepsText = lines(c.next).concat(left).join("\n"); c.steps = []; c.logs = [];
+  c.review = { good: "", bad: "", lesson: "", score: "3" }; c.next = "";
+}
+
+function act(a, id, i, v) {
+  const c = getC(id);
+  switch (a) {
+    case "login": return auth();
+    case "regmode": return setMode(mode === "login" ? "reg" : "login");
+    case "resetmode": return setMode("reset");
+    case "sendcode": return void sendCode();
+    case "passwd": loadMe().catch(() => {}); return $("#dlg").showModal();
+    case "dopw": return void doPw();
+    case "sendbind": return void sendBind();
+    case "dobind": return void doBind();
+    case "dounbind": return void doUnbind();
+    case "closedlg": return $("#dlg").close();
+    case "logout": flush().finally(() => { fetch("/api/logout", { method: "POST", headers: AH() }).finally(() => { clearAuth(); location.reload(); }); }); return;
+    case "tab": tab = v; return render();
+    case "flt": flt = v; return render();
+    case "nadd": { const t = $("#ntext").value.trim(); if (!t) return; db.notes.unshift({ id: Date.now(), t, done: false }); break; }
+    case "ntoggle": { const n = db.notes.find(x => x.id === Number(id)); n.done = !n.done; break; }
+    case "nedit": { const n = db.notes.find(x => x.id === Number(id)); const t = prompt("修改：", n.t); if (!t) return; n.t = t.trim(); break; }
+    case "ndel": db.notes = db.notes.filter(x => x.id !== Number(id)); break;
+    case "n2c": { const n = db.notes.find(x => x.id === Number(id)); const c2 = newCycle(n.t); db.cycles.unshift(c2); db.notes = db.notes.filter(x => x !== n); openId = c2.id; tab = "jzfd"; flt = "act"; break; }
+    case "cadd": {
+      const t = $("#ctitle").value.trim(); if (!t) return;
+      const tp = TPL[$("#ctpl").value] || {}, c2 = newCycle(t);
+      c2.plan.goal = tp.goal || ""; c2.plan.metric = tp.metric || ""; c2.plan.stepsText = tp.steps || "";
+      db.cycles.unshift(c2); openId = c2.id; flt = "act"; break;
+    }
+    case "copen": openId = openId === Number(id) ? null : Number(id); return render();
+    case "open2": openId = Number(id); tab = "jzfd"; flt = "act"; return render();
+    case "cdel": if (!confirm("确定删除这件事及其全部记录？")) return; db.cycles = db.cycles.filter(x => x.id !== Number(id)); openId = null; break;
+    case "go": go(c); break;
+    case "back": c.stage--; break;
+    case "sdone": {
+      const s = c.steps[Number(i)]; s.done = !s.done;
+      if (s.done) db.dlog.push(Date.now()); else db.dlog.pop();
+      db.dlog = db.dlog.slice(-500); break;
+    }
+    case "ladd": { const t = $("#log-" + id).value.trim(); if (!t) return; c.logs.push({ ts: Date.now(), t }); break; }
+    case "carry": c.carry = !c.carry; break;
+    case "next": nextRound(c); break;
+    case "finish": c.archived = true; break;
+    case "reopen": c.archived = false; break;
+    case "export": {
+      const el = document.createElement("a");
+      el.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: "application/json" }));
+      el.download = "memo-backup-" + new Date().toISOString().slice(0, 10) + ".json"; el.click(); return;
+    }
+    case "import": return $("#imp").click();
+  }
+  touch(); render();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!b || b.tagName === "INPUT" && b.type !== "checkbox") return;
+  act(b.dataset.a, b.dataset.id, b.dataset.i, b.dataset.v);
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { $("#les").innerHTML = lessonsHTML(e.target.value.trim()); return; }
+  const f = e.target.dataset && e.target.dataset.f;
+  if (!f) return;
+  const c = getC(e.target.dataset.id); if (!c) return;
+  const p = f.split("."); let o = c;
+  while (p.length > 1) o = o[p.shift()];
+  o[p[0]] = e.target.value;
+  touch();
+});
+document.addEventListener("change", async e => {
+  if (e.target.id !== "imp" || !e.target.files[0]) return;
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(d) && !Array.isArray(d.notes) && !Array.isArray(d.cycles)) throw 0;
+    if (!confirm("导入会覆盖当前全部数据，确定继续？")) return;
+    db = norm(d); touch(); render();
+  } catch { alert("文件格式不对，请选择之前导出的 JSON 备份"); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.isComposing) return;
+  const id = e.target.id || "";
+  if (id === "usr" || id === "pwd" || id === "leg" || id === "mail" || id === "code") act("login");
+  else if (id === "ntext") act("nadd");
+  else if (id === "ctitle") act("cadd");
+  else if (id.startsWith("log-")) act("ladd", id.slice(4));
+});
+
+/* ---------- 账号管理（仅管理员，权限由服务器校验） ---------- */
+const STN = { pending: "待审批", active: "正常", disabled: "已停用" };
+let users = [];
+async function loadUsers() {
+  $("#alist").innerHTML = `<div class="empty">加载中…</div>`;
+  try {
+    const r = await fetch("/api/admin/users", { headers: AH() });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "加载失败");
+    users = d.users; drawUsers();
+  } catch (e) { $("#alist").innerHTML = `<div class="empty">${esc(e.message)}。点“刷新”重试。</div>`; }
+}
+function userHTML(x) {
+  const info = `<b>${esc(x.u)}</b> <span class="tag ${x.st === "disabled" ? "late" : ""}">${x.admin ? "管理员" : STN[x.st]}</span>
+    <div class="rd">${x.email ? esc(x.email) : "未绑定邮箱"}${x.at ? "，申请于 " + fmt(x.at) : ""}，歌曲占用 ${(x.used / 1048576).toFixed(1)}MB</div>`;
+  if (x.admin) return `<div class="usr">${info}</div>`;
+  const ck = (k, n) => `<label><input type="checkbox" data-p="${k}" ${x.perm[k] ? "checked" : ""}> ${n}</label>`;
+  const btn = (a, n, cls = "") => `<button data-ad="${a}" class="${cls}">${n}</button>`;
+  const acts = x.st === "pending"
+    ? btn("reject", "拒绝", "danger") + `<span class="sp"></span>` + btn("approve", "同意注册", "pri")
+    : btn("delete", "删除", "link danger") + `<span class="sp"></span>` +
+      (x.st === "active" ? btn("kick", "强制下线") + btn("disable", "停用") : btn("enable", "启用")) + btn("perm", "保存权限", "pri");
+  return `<div class="usr" data-u="${esc(x.u)}">${info}
+    <div class="ck">${ck("memo", "备忘录")}${ck("music", "音乐")}${ck("upload", "上传歌曲")}${ck("cube", "魔方")}${ck("bad", "羽毛球")}<label>空间 <input type="number" data-p="quota" min="0" max="10240" value="${Number(x.perm.quota)}"> MB</label></div>
+    <div class="acts">${acts}</div></div>`;
+}
+function drawUsers() {
+  const group = st => users.filter(x => x.st === st).sort((a, b) => a.u.localeCompare(b.u, "zh"));
+  const wait = group("pending");
+  $("#alist").innerHTML = sec(`待审批（${wait.length}）`, wait.map(userHTML).join("") || `<div class="empty">没有等待审批的申请。</div>`)
+    + ["active", "disabled"].map(st => { const L = group(st); return L.length ? sec(`${STN[st]}（${L.length}）`, L.map(userHTML).join("")) : ""; }).join("");
+}
+const ASK = {
+  reject: u => `拒绝 ${u} 的注册申请？`,
+  disable: u => `停用 ${u}？对方会立即退出登录，数据保留。`,
+  delete: u => `删除 ${u}？账号、备忘、歌曲和魔方成绩都会永久删除，无法恢复。`
+};
+$("#admin").addEventListener("click", async e => {
+  const b = e.target.closest("[data-ad]"); if (!b) return;
+  const a = b.dataset.ad;
+  if (a === "reload") return loadUsers();
+  const card = b.closest("[data-u]"), u = card.dataset.u;
+  if (ASK[a] && !confirm(ASK[a](u))) return;
+  const val = k => card.querySelector(`[data-p="${k}"]`);
+  const perm = { memo: val("memo").checked, music: val("music").checked, upload: val("upload").checked, cube: val("cube").checked, bad: val("bad").checked, quota: Number(val("quota").value) };
+  b.disabled = true;
+  try {
+    await authed("/api/admin/user", { u, action: a, perm });
+    // 直接改本地列表：KV 同步有延迟，马上重新读取可能还是旧数据
+    const x = users.find(y => y.u === u);
+    if (a === "reject" || a === "delete") users = users.filter(y => y !== x);
+    else if (a === "approve" || a === "perm") { x.perm = perm; if (a === "approve") x.st = "active"; }
+    else if (a === "disable") x.st = "disabled";
+    else if (a === "enable") x.st = "active";
+    drawUsers();
+    if (a === "perm") alert("权限已保存");
+    if (a === "kick") alert("已让该账号的所有设备退出登录");
+  } catch (err) { b.disabled = false; if (err.message !== "expired") alert(err.message); }
+});
+
+/* ---------- 桌面 ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  const can = me && { memo: me.perm.memo, music: me.perm.music, admin: me.admin, cube: me.perm.cube, bad: me.perm.bad };
+  const cur = can && can[h] ? h : "home";
+  ["home", "memo", "music", "admin", "cube", "bad"].forEach(k => $("#" + k).hidden = k !== cur);
+  if (cur === "music") loadSongs().catch(() => alert("歌曲列表加载失败，请检查网络后重试"));
+  if (cur === "admin") loadUsers();
+  if (cur === "cube") openCube();
+  if (cur === "bad") openBad();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+// 最佳成绩：本机按账号暂存（断网时不丢），联网后与云端取更快的一个
+async function cubeSync(t) {
+  const key = "cube-best-" + user;
+  let best = 0;
+  try { best = Number(localStorage.getItem(key)) || 0; } catch {}
+  if (t && (!best || t < best)) best = t;
+  try {
+    const r = await fetch("/api/cube", best ? { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, AH()), body: JSON.stringify({ t: best }) } : { headers: AH() });
+    if (r.ok) best = (await r.json()).best || best;
+  } catch {}
+  try { if (best) localStorage.setItem(key, best); } catch {}
+  return best;
+}
+// 魔方放在独立的 iframe 里，样式和变量不会和备忘录冲突；第一次打开时才创建
+function openBad() {
+  if ($("#bad iframe")) return;
+  const f = document.createElement("iframe");
+  f.title = "羽毛球课堂";
+  f.style.cssText = "display:block;width:100%;height:calc(100vh - 6rem);min-height:600px;border:0";
+  f.srcdoc = '<!DOCTYPE html><meta charset="utf-8">' + $("#badtpl").innerHTML;
+  $("#bad").appendChild(f);
+}
+function openCube() {
+  const old = $("#cube iframe");
+  if (old) { if (old.contentWindow.sync) old.contentWindow.sync(); return; }
+  const f = document.createElement("iframe");
+  f.title = "三阶魔方";
+  f.style.cssText = "display:block;width:100%;height:calc(100vh - 6rem);min-height:600px;border:0";
+  f.srcdoc = '<!DOCTYPE html><meta charset="utf-8">' + $("#cubetpl").innerHTML;
+  $("#cube").appendChild(f);
+}
+function tick() {
+  const d = new Date();
+  $("#clock").textContent = d.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  $("#date").textContent = d.toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "long" });
+}
+tick(); setInterval(tick, 10000);
+
+/* ---------- 音乐（歌曲存在云端） ---------- */
+const au = $("#au");
+let songs = [], curId = null, loop = "list", mkey = "", idb, busy = false;
+const openDB = () => idb || (idb = new Promise((ok, no) => {
+  const r = indexedDB.open("music-" + user, 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("songs", { keyPath: "id", autoIncrement: true });
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+}));
+async function store(mode, fn) {
+  const d = await openDB();
+  return new Promise((ok, no) => {
+    const t = d.transaction("songs", mode), r = fn(t.objectStore("songs"));
+    t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+  });
+}
+const localSongs = () => store("readonly", x => x.getAll()).catch(() => []);
+async function loadSongs() {
+  const r = await fetch("/api/songs", { headers: AH() });
+  if (!r.ok) throw new Error();
+  const d = await r.json(); mkey = d.k; songs = d.songs; drawSongs(); showLocal();
+}
+async function showLocal() { const n = (await localSongs()).length; $("#localbox").hidden = !n || !me.perm.upload; $("#localn").textContent = n; }
+async function upload(name, blob) {
+  if (blob.size > 25 * 1024 * 1024) throw new Error("超过 25MB");
+  const r = await fetch("/api/songs?name=" + encodeURIComponent(name), { method: "POST", headers: Object.assign({ "Content-Type": blob.type || "audio/mpeg" }, AH()), body: blob });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "上传失败");
+  songs.push(d); drawSongs();
+}
+async function uploadAll(list) {
+  if (busy) return;
+  busy = true; const bad = [];
+  for (let i = 0; i < list.length; i++) {
+    const x = list[i];
+    $("#upstat").textContent = `正在上传 ${i + 1}/${list.length}：${x.name}`;
+    try { await upload(x.name, x.blob); if (x.local) await store("readwrite", t => t.delete(x.local)); }
+    catch (e) { bad.push(x.name + "（" + e.message + "）"); }
+  }
+  busy = false; $("#upstat").textContent = bad.length ? "未上传：" + bad.join("、") : "上传完成"; showLocal();
+}
+function drawSongs() {
+  $("#songs").innerHTML = songs.map(x => `<li class="note song ${x.id === curId ? "on" : ""}" data-m="play" data-id="${x.id}"><span>${esc(x.name)}${x.owner ? `<small class="rd">　来自 ${esc(x.owner)}</small>` : ""}</span>${x.owner ? "" : `<button class="link" data-m="share" data-id="${x.id}">${x.shared ? "取消分享" : "分享"}</button><button class="link" data-m="del" data-id="${x.id}">删</button>`}</li>`).join("") || `<li class="empty">还没有歌曲。点“添加歌曲”，从手机或电脑里选音频文件。</li>`;
+}
+function play(id) {
+  const x = songs.find(s => s.id === id); if (!x) return;
+  curId = id;
+  au.src = "/api/songs/" + id + "?k=" + mkey + (x.owner ? "&o=" + encodeURIComponent(x.owner) : ""); au.play().catch(() => {});
+  $("#pname").textContent = x.name;
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: x.name });
+  drawSongs();
+}
+function step(n) {
+  if (!songs.length) return;
+  if (loop === "rand" && songs.length > 1) { const o = songs.filter(s => s.id !== curId); return play(o[Math.floor(Math.random() * o.length)].id); }
+  const i = songs.findIndex(s => s.id === curId);
+  play(songs[i < 0 ? 0 : (i + n + songs.length) % songs.length].id);
+}
+const toggle = () => curId === null ? step(1) : au.paused ? au.play() : au.pause();
+const mmss = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+au.onplay = () => $("#pbtn").textContent = "暂停";
+au.onpause = () => $("#pbtn").textContent = "播放";
+au.onended = () => loop === "one" ? au.play() : step(1);
+au.onerror = () => { if (curId !== null) $("#pname").textContent = "无法播放。请返回桌面再进入重试，或换成 MP3、M4A"; };
+au.ontimeupdate = () => { $("#seek").value = au.duration ? au.currentTime / au.duration * 1000 : 0; $("#ptime").textContent = mmss(au.currentTime) + " / " + mmss(au.duration); };
+$("#seek").oninput = e => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; };
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+  navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+}
+$("#files").onchange = async e => {
+  const fs = [...e.target.files].map(f => ({ name: f.name.replace(/\.[^.]+$/, ""), blob: f }));
+  e.target.value = ""; await uploadAll(fs);
+};
+$("#music").addEventListener("click", async e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  const m = b.dataset.m, id = b.dataset.id;
+  if (m === "add") $("#files").click();
+  else if (m === "play") play(id);
+  else if (m === "sync") await uploadAll((await localSongs()).map(x => ({ name: x.name, blob: x.blob, local: x.id })));
+  else if (m === "toggle") toggle();
+  else if (m === "prev") step(-1);
+  else if (m === "next") step(1);
+  else if (m === "mode") { loop = { list: "one", one: "rand", rand: "list" }[loop]; b.textContent = { list: "列表循环", one: "单曲循环", rand: "随机播放" }[loop]; }
+  else if (m === "share") {
+    const x = songs.find(s => s.id === id), on = !x.shared;
+    if (on && !confirm("分享后，所有有音乐权限的账号都能听到这首歌，并看到你的账号名。确定分享？")) return;
+    try { await authed("/api/songs/" + id + "/share", { on }); x.shared = on; drawSongs(); }
+    catch (e) { if (e.message !== "expired") alert(e.message); }
+  }
+  else if (m === "del" && confirm("从云端删除这首歌？所有设备都会删除。")) {
+    const r = await fetch("/api/songs/" + id, { method: "DELETE", headers: AH() });
+    if (!r.ok) return alert("删除失败，请重试");
+    if (id === curId) { au.pause(); au.removeAttribute("src"); curId = null; $("#pname").textContent = "未在播放"; }
+    songs = songs.filter(x => x.id !== id); drawSongs();
+  }
+});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+</script>
+</body>
+</html>
