@@ -1,23 +1,29 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学生管理</title>
+<link rel="stylesheet" href="/style.css">
 <style>
-:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}
-button,input,select{font:inherit;padding:.35rem .6rem}.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-.card{border:1px solid #8886;border-radius:8px;padding:.6rem;margin:.5rem 0}.on{font-weight:700;outline:2px solid}
-.kids{margin-left:1.2rem;border-left:2px solid #8886;padding-left:.8rem}
+:root{color-scheme:light dark}
+.row{flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+input:not([type=checkbox]):not([type=file]){width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.5rem .65rem}
+.tabs{flex-wrap:wrap;overflow:visible}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.75rem}
+.card a{color:var(--c0)}
+.kids{margin-left:1.2rem;border-left:2px solid var(--line);padding-left:.8rem}
 .avatar{width:48px;height:48px;border-radius:8px;object-fit:cover;vertical-align:middle}
-.fam input{width:8rem}
-dialog label{display:block;margin:.4rem 0}small{opacity:.7}
+.fam input:not([type=file]),.fam select{width:auto;flex:1 1 7rem;max-width:none}
+dialog label{display:block;margin:.4rem 0}small{color:var(--mut)}
 </style>
-<h2>学生管理</h2>
-<div class="row"><button id="add">添加学生</button><button id="bak">备份</button><button id="res">恢复</button><input type="file" id="file" accept=".json" hidden></div>
-<div class="row" id="tabs"></div>
-<input id="q" placeholder="搜索姓名、电话、微信" style="width:100%;box-sizing:border-box">
+<div class="wrap">
+<a class="back" href="/#" target="_top">‹ 桌面</a>
+<header><h1>学生管理</h1><button class="link" id="bak">备份</button><button class="link" id="res">恢复</button><button class="pri" id="add">添加学生</button><input type="file" id="file" accept=".json" hidden></header>
+<div class="tabs" id="tabs"></div>
+<input id="q" placeholder="搜索姓名、电话、微信" style="margin-bottom:.75rem">
 <div id="list"></div>
+</div>
 <dialog id="dlg"><form method="dialog">
 <label>姓名 <input id="name" required></label><label>电话 <input id="phone"></label><label>微信头像 <img id="avatarView" class="avatar" alt="头像预览" hidden> <input type="file" id="avatarFile" accept="image/*"> <button type="button" id="avatarDel">移除头像</button></label><label>微信备注名 <input id="remark"></label><label>昵称 <input id="nick"></label><label>微信号 <input id="wechat"></label>
 <label>状态 <select id="status"><option>意向</option><option>在读</option><option>结课</option><option>未报名</option></select></label>
-<label>意向阶段 <select id="stage"><option>新咨询</option><option>已邀约</option><option>已试听</option><option>待报名</option></select></label>
+<label id="stageRow">意向阶段 <select id="stage"><option>新咨询</option><option>已邀约</option><option>已试听</option><option>待报名</option></select></label>
 <label><input type="checkbox" id="sticky"> 粘性客户</label>
 <div>家庭成员 <button type="button" id="famAdd">添加家人</button><div id="fam"></div></div>
 <label>介绍人 <input id="ref"></label><label>下次跟进 <input type="date" id="next"></label>
@@ -25,6 +31,8 @@ dialog label{display:block;margin:.4rem 0}small{opacity:.7}
 </form></dialog>
 <dialog id="his"><div id="hisBody"></div><form method="dialog"><button>关闭</button></form></dialog>
 <script>
+// 让学生管理铺满整个屏幕，和备忘录一样
+if (frameElement) frameElement.style.cssText = "position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;padding-top:env(safe-area-inset-top);border:0;background:var(--bg);z-index:5";
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const today = () => new Date().toLocaleDateString("sv-SE");
 const lead = (x, s) => x.status === "意向" && (["已邀约", "已试听", "待报名"].includes(x.stage) ? x.stage : "新咨询") === s;
@@ -129,6 +137,8 @@ function famLines(x) {
     .map(m => line(["爸爸", "妈妈"].includes(m.rel) ? "子女" : "父母", s, s)));
   return own.concat(back).join("");
 }
+const showStage = () => { $("#stageRow").hidden = $("#status").value !== "意向"; };
+$("#status").onchange = showStage;
 function edit(x) {
   cur = x;
   $("#fam").innerHTML = "";
@@ -138,6 +148,7 @@ function edit(x) {
   for (const k of FIELDS) $("#" + k).value = x[k] || "";
   if (!x.stage) $("#stage").value = "新咨询";
   $("#sticky").checked = x.sticky === true;
+  showStage();
   $("#dlg").returnValue = ""; $("#dlg").showModal();
 }
 $("#dlg").onclose = () => {
