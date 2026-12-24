@@ -10,5 +10,13 @@
       "binding": "NOTES",
       "id": "69e25cab67504166a4d995f7ac88a6eb"
     }
-  ]
+  ],
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "NOTES",
+        "id": "69e25cab67504166a4d995f7ac88a6eb"
+      }
+    ]
+  }
 }
