@@ -458,6 +458,15 @@ export default {
       return J({ ok: true });
     }
 
+    // 学生管理：每个账号各存一份
+    if (path === "/api/students") {
+      if (req.method === "GET") {
+        const d = await readDoc(env, "crm:" + user);
+        return J({ students: JSON.parse(d.body || "[]"), v: d.v });
+      }
+      if (req.method === "PUT") return saveDoc(req, env, "crm:" + user, x => Array.isArray(x) && x.every(i => i && typeof i === "object" && "id" in i));
+    }
+
     if (path === "/api/notes") {
       if (!perm.memo) return noAccess();
       if (req.method === "GET") {
