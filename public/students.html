@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生管理</title>
+<style>
+:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}
+button,input,select{font:inherit;padding:.35rem .6rem}.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.card{border:1px solid #8886;border-radius:8px;padding:.6rem;margin:.5rem 0}.on{font-weight:700;outline:2px solid}
+.kids{margin-left:1.2rem;border-left:2px solid #8886;padding-left:.8rem}
+.avatar{width:48px;height:48px;border-radius:8px;object-fit:cover;vertical-align:middle}
+.fam input{width:8rem}
+dialog label{display:block;margin:.4rem 0}small{opacity:.7}
+</style>
+<h2>学生管理</h2>
+<div class="row"><button id="add">添加学生</button><button id="bak">备份</button><button id="res">恢复</button><input type="file" id="file" accept=".json" hidden></div>
+<div class="row" id="tabs"></div>
+<input id="q" placeholder="搜索姓名、电话、微信" style="width:100%;box-sizing:border-box">
+<div id="list"></div>
+<dialog id="dlg"><form method="dialog">
+<label>姓名 <input id="name" required></label><label>电话 <input id="phone"></label><label>微信头像 <img id="avatarView" class="avatar" alt="头像预览" hidden> <input type="file" id="avatarFile" accept="image/*"> <button type="button" id="avatarDel">移除头像</button></label><label>微信备注名 <input id="remark"></label><label>昵称 <input id="nick"></label><label>微信号 <input id="wechat"></label>
+<label>状态 <select id="status"><option>意向</option><option>在读</option><option>结课</option><option>未报名</option></select></label>
+<label>意向阶段 <select id="stage"><option>新咨询</option><option>已邀约</option><option>已试听</option><option>待报名</option></select></label>
+<label><input type="checkbox" id="sticky"> 粘性客户</label>
+<div>家庭成员 <button type="button" id="famAdd">添加家人</button><div id="fam"></div></div>
+<label>介绍人 <input id="ref"></label><label>下次跟进 <input type="date" id="next"></label>
+<div class="row"><button value="ok">保存</button><button value="" formnovalidate>取消</button><button value="del" formnovalidate>删除</button></div>
+</form></dialog>
+<dialog id="his"><div id="hisBody"></div><form method="dialog"><button>关闭</button></form></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const today = () => new Date().toLocaleDateString("sv-SE");
+const lead = (x, s) => x.status === "意向" && (["已邀约", "已试听", "待报名"].includes(x.stage) ? x.stage : "新咨询") === s;
+const TABS = {
+  全部: () => true,
+  圈: x => lead(x, "新咨询") && !x.logs?.length,
+  养: x => lead(x, "新咨询") && x.logs?.length,
+  增: x => x.status === "意向" && x.sticky === true,
+  邀: x => lead(x, "已邀约"),
+  体: x => lead(x, "已试听"),
+  转: x => lead(x, "待报名"),
+  消: x => x.status === "在读" && x.left > 0,
+  留: x => x.status === "结课" || (x.status === "在读" && x.left <= 3),
+  裂: x => !!x.ref,
+};
+let list = [], ver, tab = "全部", cur;
+
+const auth = () => { let t = ""; try { t = localStorage.getItem("memo_tok") || ""; } catch {} return { Authorization: "Bearer " + t }; };
+function expired() { alert("登录已过期，请重新登录"); top.location.href = "/"; }
+async function load() {
+  const r = await fetch("/api/students", { headers: auth() });
+  if (r.status === 401) return expired();
+  if (!r.ok) return alert("学生资料加载失败，请稍后重试");
+  const d = await r.json();
+  list = d.students; ver = d.v; draw();
+}
+async function save(next) {
+  const r = await fetch("/api/students", { method: "PUT", headers: { ...auth(), "X-Base-Version": ver }, body: JSON.stringify(next) });
+  if (r.status === 401) return expired();
+  if (!r.ok) { alert("没有保存：数据已在别处更新或出错，请重试"); return load(); }
+  ver = (await r.json()).v; list = next; draw();
+}
+const put = x => save(list.some(s => s.id === x.id) ? list.map(s => s.id === x.id ? x : s) : list.concat(x));
+function draw() {
+  $("#tabs").innerHTML = Object.entries(TABS).map(([k, f]) => `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${k} ${list.filter(f).length}</button>`).join("");
+  const q = $("#q").value.trim();
+  const match = x => (x.name + x.phone + (x.wechat || "") + (x.remark || "") + (x.nick || "") + (x.family || []).map(m => m.name + m.phone).join(" ")).includes(q);
+  const sorted = [...list].sort((a, b) => (a.next || "9999").localeCompare(b.next || "9999"));
+  $("#list").innerHTML = (tab === "裂" ? tree(sorted, match) : sorted.filter(x => TABS[tab](x) && match(x)).map(card).join("")) || "<p>暂无学生</p>";
+}
+const card = x => `<div class="card" data-id="${Number(x.id)}">${x.avatar ? `<img class="avatar" alt="" src="${esc(x.avatar)}"> ` : ""}<b>${esc(x.name)}</b> <small>${esc(x.status === "意向" ? x.stage || "新咨询" : x.status)}｜剩 ${Number(x.left) || 0} 课时</small>
+      ${x.next && x.next <= today() ? " ⏰该跟进" : ""}${x.remark ? `<br><small>微信备注名：${esc(x.remark)}</small>` : ""}${x.nick ? `<br><small>昵称：${esc(x.nick)}</small>` : ""}${x.wechat ? `<br><small>微信号：${esc(x.wechat)}</small>` : ""}${famLines(x)}${x.ref ? `<br><small>介绍人：${esc(x.ref)}</small>` : ""}<br>${x.phone ? `<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ""}
+      <small>${esc(x.logs?.at(-1)?.t)}</small>
+      <div class="row"><button data-a="log">记跟进</button><button data-a="pay">缴费</button><button data-a="use" ${x.left > 0 ? "" : "disabled"}>扣课时</button><button data-a="edit">编辑</button><button data-a="logs">跟进记录</button><button data-a="pays">缴费记录</button><button data-a="uses">消课记录</button></div></div>`;
+function tree(all, match) {
+  const name = v => String(v ?? "").trim();
+  const parent = new Map(all.map(x => [x, x.ref ? all.find(p => p !== x && name(p.name) === name(x.ref)) : null]));
+  const kids = p => all.filter(x => parent.get(x) === p);
+  const seen = new Set();
+  const node = x => {
+    if (seen.has(x)) return "";
+    seen.add(x);
+    const sub = kids(x).map(node).join("");
+    if (!match(x) && !sub) return "";
+    return card(x) + (sub ? `<div class="kids">${sub}</div>` : "");
+  };
+  let html = all.filter(x => !x.ref && kids(x).length).map(node).join("");
+  const outside = all.filter(x => x.ref && !parent.get(x));
+  for (const r of new Set(outside.map(x => name(x.ref)))) {
+    const sub = outside.filter(x => name(x.ref) === r).map(node).join("");
+    if (sub) html += `<p><b>${esc(r)}</b> <small>介绍人（不在学生名单中）</small></p><div class="kids">${sub}</div>`;
+  }
+  return html + all.filter(x => x.ref && !seen.has(x)).map(node).join("");
+}
+const FIELDS = ["name", "phone", "remark", "nick", "wechat", "status", "stage", "ref", "next"];
+let avatar = "";
+function showAvatar(src) {
+  avatar = src || "";
+  $("#avatarView").src = avatar; $("#avatarView").hidden = $("#avatarDel").hidden = !avatar;
+  $("#avatarFile").value = "";
+}
+$("#avatarDel").onclick = () => showAvatar("");
+$("#avatarFile").onchange = async e => {
+  if (!e.target.files[0]) return;
+  try {
+    const img = await createImageBitmap(e.target.files[0]), size = Math.min(img.width, img.height);
+    const c = document.createElement("canvas"); c.width = c.height = 96;
+    c.getContext("2d").drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 96, 96);
+    showAvatar(c.toDataURL("image/jpeg", 0.85));
+  } catch { alert("这张图片读不了，请换成 JPG 或 PNG"); }
+};
+const RELS = ["爸爸", "妈妈", "儿子", "女儿"];
+const linked = m => list.find(s => s.id === m.id) || (!m.id && list.filter(s => s.name === m.name).length === 1 ? list.find(s => s.name === m.name) : undefined);
+function famRow(m = {}) {
+  const d = document.createElement("div"); d.className = "row fam";
+  const to = linked(m);
+  d.innerHTML = `<select aria-label="关系">${RELS.map(r => `<option ${r === m.rel ? "selected" : ""}>${r}</option>`).join("")}</select><select aria-label="关联学生"><option value="">不在名单，手动填写</option>${list.filter(s => s.id !== cur.id).map(s => `<option value="${Number(s.id)}" ${s === to ? "selected" : ""}>${esc(s.name)} ${esc(s.phone)}</option>`).join("")}</select><input placeholder="姓名" value="${esc(m.name)}"><input placeholder="电话" value="${esc(m.phone)}"><button type="button">移除</button>`;
+  const pick = d.querySelectorAll("select")[1], inputs = d.querySelectorAll("input");
+  const sync = () => inputs.forEach(i => i.hidden = !!pick.value);
+  pick.onchange = () => { if (!pick.value) inputs.forEach(i => i.value = ""); sync(); };
+  sync();
+  d.querySelector("button").onclick = () => d.remove();
+  $("#fam").append(d);
+}
+$("#famAdd").onclick = () => famRow();
+function famLines(x) {
+  const line = (rel, p, to) => `<br><small>${rel}：${to ? `<button data-go="${Number(to.id)}">${esc(to.name)}</button>` : esc(p.name)} ${esc(to ? to.phone : p.phone)}</small>`;
+  const own = (x.family || []).map(m => line(m.rel, m, linked(m)));
+  const mine = new Set((x.family || []).map(linked));
+  const back = list.filter(s => s !== x && !mine.has(s)).flatMap(s => (s.family || [])
+    .filter(m => linked(m) === x)
+    .map(m => line(["爸爸", "妈妈"].includes(m.rel) ? "子女" : "父母", s, s)));
+  return own.concat(back).join("");
+}
+function edit(x) {
+  cur = x;
+  $("#fam").innerHTML = "";
+  (x.family || []).forEach(m => famRow(m));
+  cur = x;
+  showAvatar(x.avatar);
+  for (const k of FIELDS) $("#" + k).value = x[k] || "";
+  if (!x.stage) $("#stage").value = "新咨询";
+  $("#sticky").checked = x.sticky === true;
+  $("#dlg").returnValue = ""; $("#dlg").showModal();
+}
+$("#dlg").onclose = () => {
+  const v = $("#dlg").returnValue;
+  if (v === "del" && confirm(`删除 ${cur.name}？缴费和上课记录一起删除。`)) save(list.filter(s => s.id !== cur.id));
+  if (v !== "ok") return;
+  const x = { ...cur };
+  for (const k of FIELDS) x[k] = $("#" + k).value.trim();
+  if ($("#sticky").checked) x.sticky = true; else if (x.sticky === true) delete x.sticky;
+  if (avatar) x.avatar = avatar; else delete x.avatar;
+  const family = [...document.querySelectorAll("#fam .fam")].map(d => {
+    const [rel, id, name, phone] = [...d.querySelectorAll("select,input")].map(i => i.value.trim());
+    const to = list.find(s => s.id === Number(id));
+    return to ? { rel, id: to.id, name: to.name, phone: to.phone } : { rel, name, phone };
+  }).filter(m => m.name);
+  if (family.length) x.family = family; else delete x.family;
+  put(x);
+};
+function history(x, kind) {
+  const time = ts => ts ? new Date(ts).toLocaleString("zh-CN", { hour12: false }) : "时间不详";
+  const block = (title, items, text) => `<h3>${title}（${items.length}）</h3>` + (items.slice().reverse().map(i => `<div class="card"><small>${esc(time(i.ts))}${i.undo ? "｜已撤销" : ""}</small><br>${esc(text(i))}</div>`).join("") || "<p>暂无</p>");
+  const [title, items, text] = {
+    logs: ["跟进记录", x.logs || [], i => i.t],
+    pays: ["缴费记录", x.book?.pays || [], i => `${i.amount} 元，${i.hours} 课时${i.note ? "，" + i.note : ""}`],
+    uses: ["消课记录", x.book?.uses || [], () => "扣 1 课时"],
+  }[kind];
+  $("#hisBody").innerHTML = `<b>${esc(x.name)}</b>` + block(title, items, text);
+  $("#his").showModal();
+}
+function act(x, a) {
+  if (a === "edit") return edit(x);
+  if (["logs", "pays", "uses"].includes(a)) return history(x, a);
+  if (a === "log") {
+    const t = prompt("跟进内容"); if (!t) return;
+    const next = prompt("下次跟进日期（如 2027-01-05，可留空）", "") ;
+    if (next === null || (next && !/^\d{4}-\d\d-\d\d$/.test(next))) return alert("日期格式不对，没有保存");
+    return put({ ...x, next, logs: (x.logs || []).concat({ ts: Date.now(), t, type: "其他" }) });
+  }
+  const old = x.book || { init: Number(x.left) || 0 };
+  const book = { init: Number(old.init) || 0, pays: old.pays || [], uses: old.uses || [] };
+  if (a === "pay") {
+    const amount = prompt("缴费金额（元）"); if (!amount) return;
+    const hours = prompt("课时数", "0"); if (hours === null) return;
+    if (!Number.isFinite(+amount) || !Number.isInteger(+hours)) return alert("金额或课时不对，没有保存");
+    book.pays = book.pays.concat({ ts: Date.now(), date: today(), amount: +amount, hours: +hours, note: "", prog: "" });
+  } else {
+    if (!confirm(`给 ${x.name} 扣 1 课时？`)) return;
+    book.uses = book.uses.concat({ ts: Date.now() });
+  }
+  const left = book.init + book.pays.reduce((n, p) => n + (p.undo ? 0 : Number(p.hours) || 0), 0) - book.uses.filter(u => !u.undo).length;
+  put({ ...x, book, left, ...(a === "pay" && book.pays.at(-1).amount > 0 && { status: "在读" }) });
+}
+document.onclick = e => {
+  const t = e.target.closest("[data-tab]"), a = e.target.closest("[data-a]");
+  if (t) { tab = t.dataset.tab; draw(); }
+  const go = e.target.closest("[data-go]");
+  if (go) { tab = "全部"; $("#q").value = list.find(s => s.id === Number(go.dataset.go)).name; draw(); }
+  if (a) act(list.find(s => s.id === Number(a.closest("[data-id]").dataset.id)), a.dataset.a);
+};
+$("#q").oninput = draw;
+$("#add").onclick = () => edit({ id: Date.now(), name: "", phone: "", course: "", status: "意向", logs: [], left: 0 });
+$("#bak").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ type: "students-backup", students: list })]));
+  a.download = `students-backup-${today()}.json`; a.click();
+};
+$("#res").onclick = () => $("#file").click();
+$("#file").onchange = async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (d.type !== "students-backup" || !d.students.every(x => Number(x.id) && x.name)) throw 0;
+    if (confirm(`用备份里的 ${d.students.length} 人替换现在的 ${list.length} 人？`)) await save(d.students);
+  } catch { alert("这不是可用的备份文件"); }
+  e.target.value = "";
+};
+load();
+</script></html>

@@ -2,10 +2,11 @@
 /* ---------- 桌面 ---------- */
 function route() {
   const h = location.hash.slice(1);
-  const can = me && { memo: me.perm.memo, music: me.perm.music, admin: me.admin };
+  const can = me && { memo: me.perm.memo, music: me.perm.music, students: true, admin: me.admin };
   const cur = can && can[h] ? h : "home";
-  ["home", "memo", "music", "admin"].forEach(k => $("#" + k).hidden = k !== cur);
+  ["home", "memo", "music", "students", "admin"].forEach(k => $("#" + k).hidden = k !== cur);
   if (cur === "music") loadSongs().catch(() => alert("歌曲列表加载失败，请检查网络后重试"));
+  if (cur === "students") $("#sframe").contentWindow.location.replace("/students");
   if (cur === "admin") loadUsers();
   scrollTo(0, 0);
 }
